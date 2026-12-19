@@ -431,6 +431,8 @@ font-family:"Noto Serif TC",serif;font-size:21px;font-weight:900;border:1.5px so
 .racecard b{font-size:15px}.racecard .rbuff{color:var(--gold);font-weight:900;font-size:13px}
 @media (prefers-color-scheme: light){.racecard .rbuff{color:#8f6208}}
 .racecard p{margin:3px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.racecard .rtrait{display:block;margin-top:5px;font-size:12.5px;line-height:1.55;font-weight:800;color:var(--ink)}
+.racecard .rstyle{display:block;margin-top:2px;font-size:12px;line-height:1.5;color:var(--muted)}
 .diffcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media(max-width:640px){.diffcards{grid-template-columns:1fr}}
 .diffcard{text-align:left;border-radius:15px;padding:11px 12px;color:var(--ink);border:1.5px solid var(--line);
@@ -479,7 +481,7 @@ border:1.5px solid var(--gold);color:var(--gold);background:rgba(232,182,76,.13)
 <span><b class="tchip lake">湖</b>湖泊不可展開・飛行免鋪路可飛越</span>
 <span><b class="tchip forest">森</b>森林須展開才可走・閃避25%</span>
 <span><b class="tchip swamp">沼</b>沼澤須展開才可走・回合−10HP</span>
-<span><b class="tchip guard">衛</b>領主騎士守衛・攻20 HP40・領主周邊2格可移動</span>
+<span><b class="tchip guard">衛</b>領主騎士守衛・攻20 HP40（日冕攻30／森靈HP50／星鑄HP60）・領主周邊2格可移動</span>
 <span><b class="tchip wild">野</b>野怪不移動・擊敗得隨機紋章</span>
 <span><b class="tchip chest">箱</b>寶箱：相鄰點開・得紋章或變寶箱怪</span>
 </div>
@@ -529,12 +531,12 @@ border:1.5px solid var(--gold);color:var(--gold);background:rgba(232,182,76,.13)
 <li>怪獸沿道路移動：自己的路每格 1 移動紋章，踏上敵方道路每格 2 枚；攻擊花 1 攻擊紋章。地圖可<b>拖曳移動、雙指縮放</b>，右上角小地圖可點按跳轉，「全圖」看整張地圖。</li>
 <li>棋子上直接寫著<b>攻擊與 HP 數字</b>；<b>點任何敵方怪獸</b>（或領主）可看完整資訊：能力、狀態，以及用你目前選的怪獸打<b>還需要幾下</b>。選自己的怪獸後，下方也會列出可攻擊目標與所需下數。</li>
 <li>每隻怪獸都有<b>被動能力</b>（飛行、堅甲、吸血、遠程、再生、疾走、毒牙、骨刺、破魔、聖盾、爆裂、斬殺、鼓舞）與一招<b>專屬魔法技能</b>。</li>
-<li>✧ <b>魔法紋章</b>（Lv2／Lv4 骰的魔法面）：行動階段<b>點自己的怪獸</b>，可發動牠的專屬技能（治癒、龍息、麻痺、補紋章等，消耗 1–2 枚），也能通用「治癒 +20」或「強化 攻+20」（各 1 枚）；可累積保留。</li>
+<li>✧ <b>魔法紋章</b>（Lv2／Lv4 骰的魔法面）：行動階段<b>點自己的怪獸</b>，可發動牠的專屬技能（治癒、龍息、麻痺、補紋章等，消耗 1–2 枚），也能通用「治癒 +20」（森靈 +30）或「強化 攻+20」（虛空 +30），各 1 枚；可累積保留。</li>
 <li>走到對方領主旁攻擊，打掉 4 顆心就獲勝；4 人混戰中領主倒下即淘汰，最後存活者獲勝。</li>
-<li><b>種族強化</b>：日冕人族怪獸攻 +10；森靈族 HP +10、回復 +10；虛空魔族開局魔法 +2、每回合第一次使用魔法消耗 −1（最低 0，1 枚技能免費）；星鑄機甲開局防禦 +2、防禦紋章減傷 30。</li>
+<li><b>種族專屬搭配</b>：同樣 15 隻怪獸，選族等於選打法——<b>日冕</b>蠻力至上（攻 +10、破陣、擊破返還攻擊紋章，代價是專屬技能數值弱化）；<b>森靈</b>共生續航（HP +10、回復 +10、攻擊吸血、技能附帶回復，森林是主場）；<b>虛空</b>技能增幅（開局魔法 +2、每回合第一次魔法 −1、專屬技能數值 +10）；<b>星鑄</b>盾牆防禦（開局防禦 +2、每回合補防禦紋章、減傷 30、相鄰友軍減傷、守衛更硬）。召喚卡與資訊卡會直接寫出該族怪獸的專屬能力。</li>
 <li><b>難度</b>只影響機器人：簡單攻 −10、鋪路較隨機；普通原始數值；困難 HP +10、鋪路近最佳、開局紋章各 +1 並有 1 次重擲。詳見開始畫面與規則。</li>
 <li><b>大地圖＋天然地形</b>：2 人 13×20、4 人 19×19，領主距離拉長，不再兩回合就打到對方家門口。地形只剩三種：<b>湖泊</b>（局部水域、不橫跨地圖，不能展開道路，地面怪獸不能通行，飛行怪獸不需道路即可飛越並停在湖面）、<b>森林</b>（骰子可展開，展開成道路後才能走，移動不加價；站在裡面有 25% 機率閃避直接攻擊）、<b>沼澤</b>（骰子可展開，展開成道路後才能走，移動不加價；回合開始 −10 HP）；地形旋轉對稱生成，雙方條件相同。</li>
-<li><b>領主守衛</b>：每位領主兩側各站一名<b>騎士</b>（攻 20／HP 40／堅甲），可在<b>領主周圍 2 格內移動</b>布防（不需道路，每格 1 移動紋章），也能攻擊相鄰敵人；想打領主得先過騎士這一關。</li>
+<li><b>領主守衛</b>：每位領主兩側各站一名<b>騎士</b>（攻 20／HP 40／堅甲；日冕攻 30、森靈 HP 50、星鑄 HP 60），可在<b>領主周圍 2 格內移動</b>布防（不需道路，每格 1 移動紋章），也能攻擊相鄰敵人；想打領主得先過騎士這一關。</li>
 <li><b>野怪</b>：地圖中場散布野怪（不移動、會擋住展開格），哪一方擊敗就獲得<b>隨機 1 枚紋章</b>（移動／攻擊／防禦／魔法）。</li>
 <li><b>野外寶箱</b>：怪獸走到寶箱相鄰格後點寶箱開啟——可能開出紋章獎勵，也可能變成<b>寶箱怪</b>（攻 30／HP 30）立刻咬開箱怪獸一口（只咬這一次、不能移動）；之後要花攻擊紋章擊敗牠才能通過該格，或繞路展開。</li>
 <li><b>攻擊動畫</b>：每隻怪獸攻擊方式不同——斬擊、爪擊、骨刺、箭矢、魔法彈、龍息、聖光、黏液、藤蔓、超音波等，專屬技能、召喚與移動也有各自特效。</li>
@@ -553,7 +555,7 @@ border:1.5px solid var(--gold);color:var(--gold);background:rgba(232,182,76,.13)
 <h1>龍門骰戰棋</h1>
 <p class="sub center">星骸界域・四族爭鋒</p>
 <button class="btn ghost toprules" id="btnRules2">先看完整規則</button>
-<p class="worldlore">遠古星辰碎裂後，碎片化作漂浮的「星骸大陸」，各族以星骸骰召喚怪獸、展開六格「星脈之路」爭奪大陸核心。日冕人族、森靈族、虛空魔族與星鑄機甲各自帶著不同的強化踏上戰場——鋪路、封路、攻陷所有對手的領主，成為星骸界域的霸主。大地圖上只有局部湖泊、森林與沼澤——繞湖鋪路、佔森林閃避、用飛行怪獸直接飛越湖面突襲，都是勝負關鍵。每位領主兩側有騎士守衛，中場還有野怪與寶箱——打野怪、開寶箱拿紋章，但小心寶箱怪咬人。</p>
+<p class="worldlore">遠古星辰碎裂後，碎片化作漂浮的「星骸大陸」，各族以星骸骰召喚怪獸、展開六格「星脈之路」爭奪大陸核心。日冕人族、森靈族、虛空魔族與星鑄機甲各自帶著專屬的怪獸搭配踏上戰場——鋪路、封路、攻陷所有對手的領主，成為星骸界域的霸主。大地圖上只有局部湖泊、森林與沼澤——繞湖鋪路、佔森林閃避、用飛行怪獸直接飛越湖面突襲，都是勝負關鍵。每位領主兩側有騎士守衛，中場還有野怪與寶箱——打野怪、開寶箱拿紋章，但小心寶箱怪咬人。</p>
 
 <div class="setuph">對戰模式</div>
 <div class="seg" id="modeSeg">
@@ -568,14 +570,14 @@ border:1.5px solid var(--gold);color:var(--gold);background:rgba(232,182,76,.13)
 
 <div class="setuph">玩家名稱・身分・種族</div>
 <div id="slotList"></div>
-<p class="sub">名稱可自由填寫；每個位置可選「機器人／等待連線玩家」，並各自選種族。連線時客人只能改自己的名稱與種族，其餘由房主設定。機器人也會吃種族強化。</p>
+<p class="sub">名稱可自由填寫；每個位置可選「機器人／等待連線玩家」，並各自選種族。連線時客人只能改自己的名稱與種族，其餘由房主設定。機器人也會吃種族專屬能力，並依種族打法選怪獸與行動。</p>
 
 <div class="setuph">你的種族（點卡片選擇，也可在上方欄位改）</div>
 <div class="racecards" id="raceCards"></div>
 
 <div class="setuph">機器人難度說明</div>
 <div class="diffcards" id="diffCards"></div>
-<p class="sub">難度只影響機器人，不影響你的數值；所有領主都是 4 顆心、骰子池組成相同（Lv1×6、Lv2×5、Lv3×3、Lv4×2），種族強化另外疊加。</p>
+<p class="sub">難度只影響機器人，不影響你的數值；所有領主都是 4 顆心、骰子池組成相同（Lv1×6、Lv2×5、Lv3×3、Lv4×2），種族專屬能力另外疊加（見下方種族卡）。</p>
 
 <div class="setuph">玩家語音聊天</div>
 <div id="voiceSetup"></div>
@@ -712,7 +714,7 @@ function attackFxFor(name){return ATTACK_FX[name]||{kind:"slash",color:"#ffd76a"
 /* ===== 領主守衛（可在領主周邊移動）／野怪／寶箱（不移動） ===== */
 var GUARD_RANGE=2; /* 守衛可移動範圍：與自己領主的曼哈頓距離 ≤2 */
 var GUARD_DEF={kind:"guard",name:"領主騎士",glyph:"衛",lv:0,atk:20,hp:40,passive:"armor",skill:null,
-color:"linear-gradient(150deg,#8fa3c9,#42557d)",desc:"領主的貼身騎士，開局守在領主兩側：可在領主周圍 2 格內移動布防（不需道路，每格花 1 移動紋章），也可攻擊相鄰敵人（花攻擊紋章）。"};
+color:"linear-gradient(150deg,#8fa3c9,#42557d)",desc:"領主的貼身騎士，開局守在領主兩側（數值吃種族：日冕攻 30／森靈 HP 50／星鑄 HP 60）：可在領主周圍 2 格內移動布防（不需道路，每格花 1 移動紋章），也可攻擊相鄰敵人（花攻擊紋章）。"};
 var WILD_DEFS=[
 {kind:"wild",name:"荒野野豬",glyph:"豬",lv:0,atk:20,hp:30,passive:"thorns",skill:null,immobile:true,color:"linear-gradient(150deg,#c98a5c,#7d4a24)",desc:"盤據在野外的野豬，不會移動；被攻擊會以獠牙反傷。擊敗牠獲得隨機 1 枚紋章。"},
 {kind:"wild",name:"岩石巨人",glyph:"岩",lv:0,atk:30,hp:50,passive:"armor",skill:null,immobile:true,color:"linear-gradient(150deg,#9a8a7a,#57493a)",desc:"沉睡的岩石巨人，不會移動，堅甲讓牠很耐打。擊敗牠獲得隨機 1 枚紋章。"},
@@ -731,16 +733,24 @@ function isNeutral(m){return m&&(m.kind==="wild"||m.kind==="chest"||m.kind==="mi
 /* ===== 星骸界域：四大種族（各自不同類型的強化） ===== */
 var RACES={
 solar:{name:"日冕人族",icon:"日",color:"linear-gradient(150deg,#e8913c,#9a4a10)",hex:0xe8913c,
-buff:"攻擊強化：召喚的怪獸攻擊 +10",
+buff:"蠻力至上：怪獸攻 +10、守衛攻 30",
+trait:"專屬「日冕破陣」：直接攻擊無視 10 點減傷（防禦紋章／堅甲／盾牆合計）；每回合首次擊破敵方怪獸或守衛，返還 1 枚攻擊紋章。代價：專屬技能全面弱化——數值 −10（補紋章類 −1、最低 1）、中毒只剩 1 回合、聖盾／麻痺／中毒消耗 +1 枚魔法，不靠花招、靠普攻碾壓。",
+style:"打法：鋪路衝臉、優先挑高攻／斬殺／爆裂怪獸，連續擊破滾雪球。",
 lore:"崇拜破碎太陽的騎士國度，相信最好的防守就是先把敵人打倒。"},
 verdant:{name:"森靈族",icon:"森",color:"linear-gradient(150deg,#4a9a5c,#1f5230)",hex:0x4a9a5c,
-buff:"續航強化：怪獸 HP +10，所有回復效果 +10",
+buff:"共生續航：怪獸 HP +10、守衛 HP 50，回復效果 +10",
+trait:"專屬「森靈共生」：每隻怪獸攻擊命中都吸血回復 10 HP；非回復型專屬技能附帶回復自己 10 HP；回合開始與友軍相鄰回復 10 HP；站在森林回復再 +10。等於全隊都有回復手段。",
+style:"打法：佔森林、抱團相鄰打消耗戰，優先挑再生／吸血／治癒型怪獸拖長戰線。",
 lore:"與星骸大陸的古森共生的守護者，傷口會在星光下慢慢癒合。"},
 voidborn:{name:"虛空魔族",icon:"虛",color:"linear-gradient(150deg,#9a3fc9,#4a1470)",hex:0x9a3fc9,
-buff:"魔法強化：開局魔法紋章 +2；虛空共鳴——每回合第一次使用魔法（專屬技能／治癒／強化）消耗 −1（最低 0）",
+buff:"魔法強化：開局魔法紋章 +2；虛空共鳴——每回合第一次使用魔法消耗 −1（最低 0）",
+trait:"專屬「虛空增幅」：專屬技能數值 +10（補紋章類 +1）；中毒延長為 3 回合、麻痺附帶 10 傷害、聖盾附帶回復 10 HP。技能型怪獸在虛空手上全面升級。",
+style:"打法：組魔法隊，優先挑爆裂／麻痺／中毒／群體治癒怪獸，每回合把免費技能用好用滿。",
 lore:"從星辰裂縫中誕生的魔族，天生能聽見魔法紋章的低語。"},
 forge:{name:"星鑄機甲",icon:"鑄",color:"linear-gradient(150deg,#5c7a8a,#2c404c)",hex:0x5c8aa0,
-buff:"防禦強化：開局防禦紋章 +2，防禦紋章減傷 30（一般 20）",
+buff:"防禦強化：開局防禦紋章 +2，防禦紋章減傷 30（一般 20），守衛 HP 60",
+trait:"專屬「星鑄盾牆」：每回合開始若防禦紋章少於 3 枚自動補 1 枚（防禦紋章明顯更容易取得）；與友軍相鄰的怪獸／守衛受傷再 −10，抱團成牆最硬。",
+style:"打法：龜住領主、怪獸相鄰站位，優先挑堅甲／聖盾／高 HP 怪獸，靠守衛與反打磨死進攻方。",
 lore:"以星骸金屬鑄造的機甲軍團，盾牆是他們的信仰。"}
 };
 var RACE_ORDER=["solar","verdant","voidborn","forge"];
@@ -819,7 +829,7 @@ var p=S&&S.players[owner];
 return !!p&&p.race==="voidborn"&&!p.voidUsed&&S.turn===owner;
 }
 function skillCost(m){
-var c=m.skill?m.skill.cost:99;
+var c=m.skill?skillOf(m).cost:99; /* 含日冕非數值技能 +1 消耗 */
 if(voidDiscountReady(m.owner))c=Math.max(0,c-1);
 return c;
 }
@@ -828,6 +838,69 @@ function consumeMagic(owner,cost){
 var p=S.players[owner];
 p.crests.magic-=cost;
 if(voidDiscountReady(owner))p.voidUsed=true;
+}
+/* ===== 種族專屬怪獸能力：同樣 15 隻怪獸，每族給不同的種族被動與技能修正 =====
+   日冕蠻力（攻+10／破陣／擊破返還，技能弱化）・森靈共生（全隊回復）・
+   虛空增幅（技能強化）・星鑄盾牆（防禦紋章補給／相鄰減傷）。
+   技能修正一律經 skillForOwner 計算，召喚卡／資訊卡／行動面板／log 顯示的都是修正後數值；
+   連線同步只傳玩家種族與怪獸本體，修正由各端依種族重算，狀態一致。 */
+function raceKey(owner){return S&&S.players[owner]?S.players[owner].race:null}
+function unitRace(m){return m&&m.owner>=0?raceKey(m.owner):null}
+function raceTraitShort(owner){
+switch(raceKey(owner)){
+case "solar":return "日冕破陣：攻+10・無視10減傷・擊破返還攻擊・技能弱化";
+case "verdant":return "森靈共生：HP+10・攻擊吸血10・技能附帶回復・森林回復再+10";
+case "voidborn":return "虛空增幅：技能數值+10・共鳴每回合第一次魔法−1";
+case "forge":return "星鑄盾牆：每回合補防禦・相鄰友軍減傷10・防禦減傷30";
+default:return "";
+}
+}
+function guardStats(owner){
+var r=raceKey(owner);
+return {atk:r==="solar"?30:20,hp:r==="forge"?60:r==="verdant"?50:40};
+}
+/* 依種族修正專屬技能：回傳 {name,cost,effect,amt,turns,desc}（desc 為修正後說明） */
+function skillForOwner(owner,skill){
+if(!skill)return null;
+var race=raceKey(owner),amt=skill.amt||0,turns=2,note="",cost=skill.cost;
+var crestSkill=(skill.effect==="gainMove"||skill.effect==="gainAttack");
+var controlSkill=(skill.effect==="shield"||skill.effect==="stunAdjacent"||skill.effect==="poisonAdjacent");
+if(race==="solar"){
+amt=crestSkill?Math.max(1,amt-1):Math.max(10,amt-10);
+if(controlSkill)cost+=1; /* 非數值技能改以消耗 +1 弱化，中毒另縮短為 1 回合 */
+note="（日冕蠻力：技能弱化"+(controlSkill?"，消耗 +1":"")+"，靠普攻碾壓）";
+}else if(race==="voidborn"){
+amt=crestSkill?amt+1:amt+10;
+note="（虛空增幅 +"+(crestSkill?"1":"10")+"）";
+}else if(race==="verdant"&&(skill.effect==="heal"||skill.effect==="healAllies")){
+amt+=10;note="（森靈回復 +10，站在森林再 +10）";
+}
+var desc;
+switch(skill.effect){
+case "heal":desc="回復自己 "+amt+" HP";break;
+case "healAllies":desc="自己與相鄰友軍回復 "+amt+" HP";break;
+case "buff":desc="本回合攻擊 +"+amt;break;
+case "gainMove":desc="獲得 "+amt+" 枚移動紋章";break;
+case "gainAttack":desc="獲得 "+amt+" 枚攻擊紋章";break;
+case "shield":desc=race==="voidborn"?"獲得聖盾並回復 10 HP":"獲得聖盾，抵擋下一次傷害";break;
+case "blastAdjacent":desc="相鄰所有敵人受 "+amt+" 傷害";break;
+case "poisonAdjacent":turns=race==="voidborn"?3:race==="solar"?1:2;desc="相鄰所有敵人中毒 "+turns+" 回合";break;
+case "stunAdjacent":desc=race==="voidborn"?"相鄰敵人受 10 傷害且下回合無法移動與攻擊":"相鄰敵人下回合無法移動與攻擊";break;
+default:desc=skill.desc;
+}
+if(race==="verdant"&&skill.effect!=="heal"&&skill.effect!=="healAllies")
+desc+="；森靈附帶回復自己 10 HP（森林再 +10）";
+return {name:skill.name,cost:cost,effect:skill.effect,amt:amt,turns:turns,desc:desc+note};
+}
+function skillOf(m){return m?skillForOwner(m.owner,m.skill):null}
+/* 通用魔法也吃種族：森靈治癒更強、虛空強化更強 */
+function genericHealAmt(owner){return raceKey(owner)==="verdant"?30:20}
+function genericBuffAmt(owner){return raceKey(owner)==="voidborn"?30:20}
+/* 星鑄盾牆：與友軍相鄰受傷 −10（怪獸與守衛皆可，寶箱不算） */
+function shieldWallBonus(target){
+if(!target||target.owner<0||raceKey(target.owner)!=="forge")return 0;
+if(target.kind==="chest")return 0;
+return adjacentMonsters(target,target.owner).some(function(o){return o.kind!=="chest"})?10:0;
 }
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
 
@@ -953,7 +1026,7 @@ if(slot.race==="voidborn")crests.magic+=2;
 if(slot.race==="forge")crests.defense+=2;
 return {name:cleanPlayerName(slot.name,"玩家"+(i+1)),type:slot.type,race:slot.race,alive:true,
 lordHp:4,crests:crests,pool:Object.assign({},POOL_START),
-rerolls:isBot?(difficulty==="hard"?1:0):2,usedRoster:{},kills:0,summons:0,wildKills:0,voidUsed:false};
+rerolls:isBot?(difficulty==="hard"?1:0):2,usedRoster:{},kills:0,summons:0,wildKills:0,voidUsed:false,solarRefundUsed:false};
 }),
 dice:[], diceSel:{1:3,2:0,3:0,4:0}, selectedId:null, inspectId:null, pendingSummon:null, summonOptions:[],
 reachable:{}, targets:{}, openTargets:{}, place:null, placeNote:"", actedThisTurn:false, preRoll:null, magicTipShown:false,
@@ -980,6 +1053,8 @@ for(var go=0;go<count;go++){if(!canPlaceAny(go)){allCan=false;break}}
 if(allCan)break;
 S.terrain=genTerrain(count);
 }
+/* 星鑄盾牆補給：先攻玩家第一回合不經 beginTurn，開局先補到 3 枚，與後攻玩家首回合補給對齊 */
+if(S.players[0].race==="forge"&&S.players[0].crests.defense<3)S.players[0].crests.defense++;
 spawnGuards(count);
 for(var nt=0;nt<12;nt++){
 spawnNeutrals(count);
@@ -1008,7 +1083,11 @@ if(count===4){var inward=[{x:0,y:-1},{x:0,y:1},{x:1,y:0},{x:-1,y:0}][o];side={x:
 else side={x:1,y:0};
 [[side.x,side.y],[-side.x,-side.y]].forEach(function(d){
 var x=lp.x+d[0],y=lp.y+d[1];
-if(inB(x,y)&&!monsterAt(x,y))S.monsters.push(makeUnit(GUARD_DEF,o,x,y));
+if(inB(x,y)&&!monsterAt(x,y)){
+var g=makeUnit(GUARD_DEF,o,x,y),gs=guardStats(o);
+g.atk=gs.atk;g.hp=gs.hp;g.maxHp=gs.hp; /* 守衛也吃種族：日冕攻30／森靈HP50／星鑄HP60 */
+S.monsters.push(g);
+}
 });
 }
 }
@@ -1323,9 +1402,12 @@ var dmg=effectiveAtk(attacker);
 if(attacker.passive==="execute"&&hp<=target.maxHp/2)dmg+=20;
 if(shield){shield=false;dmg=0}
 else{
-if(attacker.passive!=="pierce"&&defCrests>0&&dmg>=20){defCrests--;dmg-=(target.owner>=0&&S.players[target.owner].race==="forge"?30:20)}
-if(target.passive==="armor"&&attacker.passive!=="pierce")dmg-=10;
-dmg=Math.max(10,dmg);
+var mitigation=0;
+if(attacker.passive!=="pierce"&&defCrests>0&&dmg>=20){defCrests--;mitigation+=(target.owner>=0&&S.players[target.owner].race==="forge"?30:20)}
+if(target.passive==="armor"&&attacker.passive!=="pierce")mitigation+=10;
+if(attacker.passive!=="pierce")mitigation+=shieldWallBonus(target);
+if(unitRace(attacker)==="solar"&&attacker.passive!=="pierce")mitigation=Math.max(0,mitigation-10); /* 日冕破陣 */
+dmg=Math.max(10,dmg-mitigation);
 }
 if(firstDmg===null)firstDmg=dmg;
 hp-=dmg;
@@ -1443,18 +1525,25 @@ var danger=S.monsters.some(function(m){
 return m.owner!==owner&&Math.abs(m.x-p.x)+Math.abs(m.y-p.y)<=1;
 })?6:0;
 var terrainBonus=0,anchorTerrain=terrainAt(p.x,p.y);
-if(anchorTerrain===3)terrainBonus+=3; /* 站森林有 25% 閃避 */
+var race=S.players[owner]?S.players[owner].race:null;
+if(anchorTerrain===3)terrainBonus+=race==="verdant"?11:3; /* 森靈站森林：閃避＋回復加成，主場優先 */
 if(anchorTerrain===4)terrainBonus-=6; /* 站沼澤會扣血 */
+if(race==="forge"){
+/* 星鑄盾牆：召喚在友軍旁邊抱團減傷，離自己領主近也加分 */
+if(adjacentMonsters({x:p.x,y:p.y,id:-1},owner).some(function(o){return o.kind!=="chest"}))terrainBonus+=7;
+var ownLp=lordPos(owner);
+if(Math.abs(p.x-ownLp.x)+Math.abs(p.y-ownLp.y)<=5)terrainBonus+=3;
+}
 cells.forEach(function(c){
 var tc=terrainAt(c.x,c.y);
-if(tc===3)terrainBonus+=0.6;
+if(tc===3)terrainBonus+=race==="verdant"?1.6:0.6;
 if(tc===4)terrainBonus-=0.8;
 [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
 var nm=monsterAt(c.x+d[0],c.y+d[1]);
 if(nm&&(nm.kind==="wild"||nm.kind==="chest"))terrainBonus+=2.5; /* 靠近野怪／寶箱可打怪開箱拿紋章 */
 });
 });
-return -minD*12-anchorD*3+Math.min(block,4)*2-danger+terrainBonus;
+return -minD*(race==="solar"?15:12)-anchorD*3+Math.min(block,4)*2-danger+terrainBonus; /* 日冕更積極往敵方領主鋪 */
 }
 /* 快速掃描所有能展開的位置：只掃自己道路周邊（展開必須與自己道路相連），
    形狀偏移有快取，合法性檢查提早結束。cb(p) 回傳 false 可中斷掃描。 */
@@ -1560,7 +1649,7 @@ S.players[owner].usedRoster[def.name]=(S.players[owner].usedRoster[def.name]||0)
 S.players[owner].summons++;
 sfx("summon");
 addLog(owner===MY?"me":"foe",pname(owner)+"召喚了 Lv"+def.lv+"「"+def.name+"」（攻 "+m.atk+"／HP "+m.maxHp
-+(def.passive?"／"+PASSIVE[def.passive].name:"")+"），骰子展開六格「"+SHAPES[place.shape].name+"」星脈之路！");
++(def.passive?"／"+PASSIVE[def.passive].name:"")+"／"+raceTraitShort(owner)+"），骰子展開六格「"+SHAPES[place.shape].name+"」星脈之路！");
 emitFx({type:"summon",name:def.name,owner:owner,fx:place.x,fy:place.y,tx:place.x,ty:place.y,
 cells:placementCells(place).map(function(c){return [c.x,c.y]})});
 return m;
@@ -1577,13 +1666,19 @@ return 0;
 }
 var dmg=raw;
 var foeP=target.owner>=0?S.players[target.owner]:null;
+var mitigation=0;
 if(!opts.pierce&&!opts.ignoreDefense&&foeP&&foeP.crests.defense>0&&dmg>=20){
 var reduction=foeP.race==="forge"?30:20;
-foeP.crests.defense--;dmg-=reduction;
+foeP.crests.defense--;mitigation+=reduction;
 addLog("sys",pname(target.owner)+"消耗 1 枚防禦紋章，"+target.name+" 受傷 −"+reduction+"。");
 }
-if(target.passive==="armor"&&!opts.pierce&&!opts.ignoreArmor)dmg-=10;
-dmg=Math.max(10,dmg);
+if(target.passive==="armor"&&!opts.pierce&&!opts.ignoreArmor)mitigation+=10;
+if(!opts.pierce&&!opts.ignoreArmor)mitigation+=shieldWallBonus(target);
+if(opts.direct&&opts.attacker&&unitRace(opts.attacker)==="solar"&&!opts.pierce&&mitigation>0){
+mitigation=Math.max(0,mitigation-10);
+addLog("sys","日冕破陣："+opts.attacker.name+" 無視 10 點減傷！");
+}
+dmg=Math.max(10,dmg-mitigation);
 target.hp-=dmg;
 floatText(target.x,target.y,"−"+dmg);
 var kind=opts.attacker?(opts.attacker.owner===MY?"me":"foe"):"sys";
@@ -1595,6 +1690,15 @@ if(opts.attacker&&opts.attacker.owner>=0&&target.owner>=0&&opts.attacker.owner!=
 if((target.kind==="wild"||target.kind==="mimic")&&opts.attacker&&opts.attacker.owner>=0){
 S.players[opts.attacker.owner].wildKills=(S.players[opts.attacker.owner].wildKills||0)+1;
 grantRandomCrest(opts.attacker.owner,target.name,target.x,target.y);
+}
+/* 日冕破陣返還：每回合首次以直接攻擊擊破敵方怪獸／守衛，返還 1 枚攻擊紋章 */
+if(opts.direct&&opts.attacker&&opts.attacker.owner>=0&&unitRace(opts.attacker)==="solar"
+&&target.owner>=0&&target.owner!==opts.attacker.owner
+&&(!target.kind||target.kind==="monster"||target.kind==="guard")
+&&!S.players[opts.attacker.owner].solarRefundUsed){
+S.players[opts.attacker.owner].solarRefundUsed=true;
+S.players[opts.attacker.owner].crests.attack++;
+addLog(opts.attacker.owner===MY?"me":"foe","日冕破陣："+pname(opts.attacker.owner)+"擊破敵軍，返還 1 枚攻擊紋章（現有 "+S.players[opts.attacker.owner].crests.attack+" 枚）！");
 }
 if(S.selectedId===target.id)clearSelection();
 if(S.inspectId===target.id)S.inspectId=null;
@@ -1622,7 +1726,8 @@ fxExtras.push({x:o.x,y:o.y,kind:"blast"});
 applyDamage(o,10,{attacker:attacker,ignoreDefense:true,label:attacker.name+" 爆裂波及 "+o.name});
 });
 }
-if(attacker.passive==="drain"&&attacker.hp>0){fxExtras.push({x:fxTx,y:fxTy,kind:"drain"});heal(attacker,10)}
+var lordHeal=(attacker.passive==="drain"?10:0)+(unitRace(attacker)==="verdant"?10:0);
+if(lordHeal>0&&attacker.hp>0){fxExtras.push({x:fxTx,y:fxTy,kind:"drain"});heal(attacker,lordHeal)}
 if(S.players[foe].lordHp<=0){eliminatePlayer(foe,owner);if(S.over)return}
 }else{
 var tx=target.x,ty=target.y,targetPassive=target.passive;
@@ -1639,7 +1744,7 @@ var raw=effectiveAtk(attacker);
 var executeNote="";
 if(attacker.passive==="execute"&&target.hp<=target.maxHp/2){raw+=20;executeNote="（斬殺 +20）";fxExtras.push({x:tx,y:ty,kind:"execute"})}
 sfxAttack(fxKind,false);
-var dealt=applyDamage(target,raw,{attacker:attacker,pierce:attacker.passive==="pierce",
+var dealt=applyDamage(target,raw,{attacker:attacker,pierce:attacker.passive==="pierce",direct:true,
 label:attacker.name+" 攻擊 "+target.name+executeNote});
 var targetAlive=target.hp>0;
 fxDied=!targetAlive;
@@ -1662,7 +1767,8 @@ fxExtras.push({x:tx,y:ty,kind:"thorns"});
 applyDamage(attacker,10,{attacker:target,ignoreDefense:true,ignoreArmor:true,
 label:target.name+" 骨刺反傷 "+attacker.name});
 }
-if(attacker.passive==="drain"&&attacker.hp>0){fxExtras.push({x:tx,y:ty,kind:"drain"});heal(attacker,10)}
+var hitHeal=(attacker.passive==="drain"?10:0)+(unitRace(attacker)==="verdant"?10:0);
+if(hitHeal>0&&dealt>0&&attacker.hp>0){fxExtras.push({x:tx,y:ty,kind:"drain"});heal(attacker,hitHeal)}
 }
 }
 emitFx({type:"attack",kind:fxKind,name:attacker.name,owner:owner,
@@ -1714,30 +1820,36 @@ var voidFree=voidDiscountReady(owner);
 consumeMagic(owner,cost);
 if(owner===MY)S.actedThisTurn=true;
 var foes=adjacentMonsters(m,-1).filter(function(o){return o.kind!=="chest"}),allies=[m].concat(adjacentMonsters(m,owner));
-addLog(owner===MY?"me":"foe",m.name+" 發動專屬技能「"+m.skill.name+"」"+(voidFree?(cost===0?"（虛空共鳴，免費）":"（虛空共鳴，花 "+cost+" 枚魔法紋章）"):"（花 "+cost+" 枚魔法紋章）")+"："+m.skill.desc+"。");
-switch(m.skill.effect){
-case "heal":heal(m,m.skill.amt);break;
-case "healAllies":allies.forEach(function(a){heal(a,m.skill.amt)});break;
-case "buff":m.buff+=m.skill.amt;floatText(m.x,m.y,"攻+"+m.skill.amt,"magic");break;
-case "gainMove":p.crests.move+=m.skill.amt;break;
-case "gainAttack":p.crests.attack+=m.skill.amt;break;
-case "shield":m.shield=true;floatText(m.x,m.y,"聖盾","magic");break;
+var sk=skillOf(m);
+addLog(owner===MY?"me":"foe",m.name+" 發動專屬技能「"+sk.name+"」"+(voidFree?(cost===0?"（虛空共鳴，免費）":"（虛空共鳴，花 "+cost+" 枚魔法紋章）"):"（花 "+cost+" 枚魔法紋章）")+"："+sk.desc+"。");
+switch(sk.effect){
+case "heal":heal(m,sk.amt);break;
+case "healAllies":allies.forEach(function(a){heal(a,sk.amt)});break;
+case "buff":m.buff+=sk.amt;floatText(m.x,m.y,"攻+"+sk.amt,"magic");break;
+case "gainMove":p.crests.move+=sk.amt;break;
+case "gainAttack":p.crests.attack+=sk.amt;break;
+case "shield":m.shield=true;floatText(m.x,m.y,"聖盾","magic");if(unitRace(m)==="voidborn")heal(m,10);break;
 case "blastAdjacent":
 foes.slice().forEach(function(o){
-applyDamage(o,m.skill.amt,{attacker:m,ignoreDefense:true,label:m.name+"「"+m.skill.name+"」命中 "+o.name});
+applyDamage(o,sk.amt,{attacker:m,ignoreDefense:true,label:m.name+"「"+sk.name+"」命中 "+o.name});
 });break;
 case "poisonAdjacent":
-foes.forEach(function(o){o.poison=Math.max(o.poison,2);o.poisonBy=owner;floatText(o.x,o.y,"中毒","magic")});break;
+foes.forEach(function(o){o.poison=Math.max(o.poison,sk.turns);o.poisonBy=owner;floatText(o.x,o.y,"中毒","magic")});break;
 case "stunAdjacent":
-foes.forEach(function(o){o.stunned=true;floatText(o.x,o.y,"麻痺","magic")});break;
+foes.slice().forEach(function(o){
+o.stunned=true;floatText(o.x,o.y,"麻痺","magic");
+if(unitRace(m)==="voidborn")applyDamage(o,10,{attacker:m,ignoreDefense:true,label:m.name+"「"+sk.name+"」虛空增幅命中 "+o.name});
+});break;
 }
+/* 森靈共生：非回復型技能附帶回復自己（森林再 +10，由 heal 處理） */
+if(unitRace(m)==="verdant"&&sk.effect!=="heal"&&sk.effect!=="healAllies"&&m.hp>0)heal(m,10);
 sfx("summon");
 var skillPts;
 if(m.skill.effect==="blastAdjacent"||m.skill.effect==="poisonAdjacent"||m.skill.effect==="stunAdjacent")
 skillPts=foes.map(function(o){return [o.x,o.y]});
 else if(m.skill.effect==="healAllies")skillPts=allies.map(function(a){return [a.x,a.y]});
 else skillPts=[[m.x,m.y]];
-emitFx({type:"skill",kind:m.skill.effect,name:m.name,owner:owner,amt:m.skill.amt||0,
+emitFx({type:"skill",kind:m.skill.effect,name:m.name,owner:owner,amt:sk.amt||0,
 fx:m.x,fy:m.y,tx:m.x,ty:m.y,pts:skillPts});
 if(owner===MY){refreshSelection();render()}
 return true;
@@ -1758,11 +1870,13 @@ applyDamage(m,10,{ignoreDefense:true,ignoreArmor:true,ignoreShield:true,
 attacker:(m.poisonBy!==undefined&&m.poisonBy>=0)?{owner:m.poisonBy}:undefined,
 label:m.name+" 毒發"});
 }
-if(m.hp>0&&m.passive==="regen")heal(m,10);
+if(m.hp>0&&m.passive==="regen")heal(m,unitRace(m)==="verdant"?20:10);
+if(m.hp>0&&m.hp<m.maxHp&&unitRace(m)==="verdant"&&m.owner===owner
+&&adjacentMonsters(m,owner).some(function(o){return o.kind!=="chest"}))heal(m,10); /* 森靈共生：相鄰友軍回復 */
 });
 }
 function heal(m,amt){
-if(m.owner>=0&&S.players[m.owner].race==="verdant")amt+=10;
+if(unitRace(m)==="verdant"&&terrainAt(m.x,m.y)===3)amt+=10; /* 森靈站在森林回復再 +10 */
 var before=m.hp;m.hp=Math.min(m.maxHp,m.hp+amt);
 if(m.hp>before){addLog("sys",m.name+" 回復 "+(m.hp-before)+" HP（"+m.hp+"/"+m.maxHp+"）。");floatText(m.x,m.y,"+"+(m.hp-before)+" HP","heal")}
 }
@@ -1867,7 +1981,12 @@ if(S.over)return;
 if(checkStalemate())return;
 S.turn=owner;S.actedThisTurn=false;S.dice=[];clearSelection();S.inspectId=null;
 S.players[owner].voidUsed=false; /* 虛空共鳴每回合重置 */
+S.players[owner].solarRefundUsed=false; /* 日冕擊破返還每回合重置 */
 S.players[owner].crests.move++;
+if(S.players[owner].race==="forge"&&S.players[owner].crests.defense<3){
+S.players[owner].crests.defense++;
+addLog(owner===MY?"me":"foe","星鑄盾牆補給："+pname(owner)+"防禦紋章 +1（現有 "+S.players[owner].crests.defense+" 枚）。");
+}
 S.monsters.forEach(function(m){m.buff=0;if(m.owner===owner)m.movedThisTurn=false});
 tickStatuses(owner);
 if(S.over)return;
@@ -1924,7 +2043,7 @@ var desc=S.dice.map(function(d){return "Lv"+d.lv+CREST[d.face].name}).join("、"
 addLog("me","你擲出："+desc+"。");
 if(!S.magicTipShown&&S.dice.some(function(d){return d.face==="magic"})){
 S.magicTipShown=true;
-addLog("sys","✧ 魔法紋章到手：等一下進行動階段後，點自己的怪獸，可發動牠的專屬技能，或通用「治癒 +20」／「強化 攻+20」。魔法紋章可累積、不會消失。");
+addLog("sys","✧ 魔法紋章到手：等一下進行動階段後，點自己的怪獸，可發動牠的專屬技能，或通用「治癒 +"+genericHealAmt(MY)+"」／「強化 攻+"+genericBuffAmt(MY)+"」。魔法紋章可累積、不會消失。");
 }
 S.summonOptions=summonLevels(MY,S.dice);
 if(S.summonOptions.length&&canPlaceAny(MY)){
@@ -1938,15 +2057,17 @@ render();
 }
 function showSummonSheet(){
 var lvText=S.summonOptions.map(function(l){return "Lv"+l}).join(" / ");
-$("summonDesc").textContent="可召喚 "+lvText+" 怪獸。選一隻後，把骰子展開成六格星脈之路：可換形狀、旋轉、翻面，但六格不能超出棋盤、不能與已有道路重疊，必須與自己的道路相連。怪獸站在金色格。";
+$("summonDesc").textContent="可召喚 "+lvText+" 怪獸（"+raceOf(MY).name+"・"+raceTraitShort(MY)+"）。選一隻後，把骰子展開成六格星脈之路：可換形狀、旋轉、翻面，但六格不能超出棋盤、不能與已有道路重疊，必須與自己的道路相連。怪獸站在金色格。";
 var html="";
 S.summonOptions.forEach(function(lv){
 rosterFor(MY,lv).forEach(function(r){
+var sk=skillForOwner(MY,r.skill);
 html+='<button class="moncard" data-name="'+escapeHtml(r.name)+'" style="background:'+escapeHtml(r.color)+'">'
 +'<div class="g">'+escapeHtml(r.glyph)+'</div><div class="nm">Lv'+r.lv+' '+escapeHtml(r.name)+'</div>'
 +'<div class="st">攻擊 '+(r.atk+(S.players[MY].race==="solar"?10:0))+'｜HP '+(r.hp+(S.players[MY].race==="verdant"?10:0))+(S.players[MY].race==="solar"||S.players[MY].race==="verdant"?'（含種族強化）':'')+'</div>'
 +'<span class="ps">'+PASSIVE[r.passive].name+'：'+PASSIVE[r.passive].desc+'</span>'
-+'<span class="ps">✧'+(voidDiscountReady(MY)?Math.max(0,r.skill.cost-1):r.skill.cost)+'「'+r.skill.name+'」：'+r.skill.desc+(voidDiscountReady(MY)?'（虛空共鳴 −1）':'')+'</span>'
++'<span class="ps">'+raceOf(MY).icon+' '+raceTraitShort(MY)+'</span>'
++'<span class="ps">✧'+(voidDiscountReady(MY)?Math.max(0,sk.cost-1):sk.cost)+'「'+sk.name+'」：'+sk.desc+(voidDiscountReady(MY)?'（虛空共鳴 −1）':'')+'</span>'
 +'</button>';
 });
 });
@@ -2049,8 +2170,16 @@ async function botTurn(owner){
 var seq=S.seq;
 await sleep(750);if(seq!==S.seq||S.over||S.turn!==owner)return;
 /* 擲骰（困難模式必要時重擲） */
-var aiSel,aiPool=S.players[owner].pool;
-if(aiPool[4]>=2&&S.round>=6&&Math.random()<0.45)aiSel=clampSel(owner,{1:0,2:0,3:1,4:2});
+var aiSel,aiPool=S.players[owner].pool,aiRace=S.players[owner].race,aiCrests=S.players[owner].crests;
+if(S.players[owner].summons>0&&aiRace==="forge"&&aiCrests.defense<2&&(aiPool[1]>0||aiPool[4]>0))
+aiSel=clampSel(owner,{1:2,2:0,3:0,4:1}); /* 星鑄補防禦面（Lv1／Lv4 有防禦面） */
+else if(S.players[owner].summons>0&&aiRace==="voidborn"&&aiCrests.magic<1&&(aiPool[2]>0||aiPool[4]>0))
+aiSel=clampSel(owner,{1:0,2:2,3:0,4:1}); /* 虛空補魔法面餵技能 */
+else if(S.players[owner].summons>0&&aiRace==="solar"&&aiCrests.attack<1&&aiPool[3]>0)
+aiSel=clampSel(owner,{1:1,2:0,3:2,4:0}); /* 日冕補攻擊面（Lv3 雙攻擊面） */
+else if(S.players[owner].summons>0&&aiRace==="verdant"&&aiCrests.magic<1&&aiPool[2]>0)
+aiSel=clampSel(owner,{1:1,2:2,3:0,4:0}); /* 森靈補魔法面餵治癒 */
+else if(aiPool[4]>=2&&S.round>=6&&Math.random()<0.45)aiSel=clampSel(owner,{1:0,2:0,3:1,4:2});
 else if(S.round>=5&&aiPool[3]>=2)aiSel=clampSel(owner,{1:0,2:1,3:2,4:0});
 else if(S.round>=3&&aiPool[2]>=3)aiSel=clampSel(owner,{1:0,2:3,3:0,4:0});
 else aiSel=defaultSel(owner);
@@ -2078,7 +2207,30 @@ render();
 await sleep(700);if(seq!==S.seq||S.over)return;
 }else{
 var lv=opts[0];
-var cands=rosterFor(owner,lv).slice().sort(function(a,b){return (b.atk+b.hp)-(a.atk+a.hp)});
+/* 機器人依種族挑怪獸：日冕高攻、森靈回復、星鑄坦克、虛空技能型 */
+function botMonsterScore(r){
+var sc=r.atk+r.hp,eff=r.skill.effect;
+if(aiRace==="solar"){
+sc=r.atk*2+r.hp*0.6;
+if(r.passive==="execute"||r.passive==="blast"||r.passive==="drain"||r.passive==="aura")sc+=18;
+if(eff==="heal"||eff==="healAllies")sc-=14;
+}else if(aiRace==="verdant"){
+sc=r.atk*0.7+r.hp*1.3;
+if(r.passive==="regen"||r.passive==="drain")sc+=24;
+if(eff==="heal"||eff==="healAllies")sc+=26;
+}else if(aiRace==="forge"){
+sc=r.atk*0.7+r.hp*1.4;
+if(r.passive==="armor"||r.passive==="shield"||r.passive==="ranged"||r.passive==="aura")sc+=22;
+if(eff==="shield"||eff==="heal")sc+=16;
+}else if(aiRace==="voidborn"){
+sc=r.atk+r.hp*0.8;
+if(eff==="blastAdjacent"||eff==="stunAdjacent"||eff==="poisonAdjacent"||eff==="healAllies")sc+=28;
+if(r.skill.cost===2)sc+=10; /* 共鳴折扣讓 2 枚技能更划算 */
+if(r.passive==="pierce")sc+=14;
+}
+return sc;
+}
+var cands=rosterFor(owner,lv).slice().sort(function(a,b){return botMonsterScore(b)-botMonsterScore(a)});
 var def=cands[0];
 var noise=difficulty==="easy"?26:(difficulty==="hard"?2:10);
 var chosen=placements[0],bestVal=-1e9;
@@ -2092,7 +2244,7 @@ await sleep(750);if(seq!==S.seq||S.over)return;
 }
 }
 /* 魔法：優先專屬技能，其次通用治療 */
-for(var magicStep=0;magicStep<2&&(S.players[owner].crests.magic>0||voidDiscountReady(owner));magicStep++){
+for(var magicStep=0;magicStep<(aiRace==="voidborn"?3:2)&&(S.players[owner].crests.magic>0||voidDiscountReady(owner));magicStep++){
 var aiMine=S.monsters.filter(function(m){return m.owner===owner});
 if(!aiMine.length)break;
 var skillUser=null;
@@ -2101,12 +2253,13 @@ for(var pi=0;pi<priority.length&&!skillUser;pi++){
 skillUser=aiMine.find(function(m){
 if(!m.skill||m.skill.effect!==priority[pi])return false;
 if(S.players[owner].crests.magic<skillCost(m)||!skillValid(m))return false;
-if(m.skill.effect==="heal"&&m.hp>m.maxHp*0.6)return false;
-if(m.skill.effect==="healAllies"&&!([m].concat(adjacentMonsters(m,owner))).some(function(a){return a.hp<=a.maxHp*0.6}))return false;
+var healThresh=aiRace==="verdant"?0.8:0.6; /* 森靈更積極用治癒 */
+if(m.skill.effect==="heal"&&m.hp>m.maxHp*healThresh)return false;
+if(m.skill.effect==="healAllies"&&!([m].concat(adjacentMonsters(m,owner))).some(function(a){return a.hp<=a.maxHp*healThresh}))return false;
 if(m.skill.effect==="buff"&&(S.players[owner].crests.attack<1||m.buff>0||!Object.keys(attackTargets(m)).length))return false;
 if(m.skill.effect==="gainAttack"&&S.players[owner].crests.attack>0)return false;
 if(m.skill.effect==="gainMove"&&S.players[owner].crests.move>1)return false;
-if(m.skill.effect==="shield"&&m.hp>m.maxHp*0.5)return false;
+if(m.skill.effect==="shield"&&m.hp>m.maxHp*(aiRace==="forge"?0.85:0.5))return false; /* 星鑄更愛上盾 */
 return true;
 })||null;
 }
@@ -2115,12 +2268,22 @@ useSkill(skillUser);
 render();await sleep(600);if(seq!==S.seq||S.over)return;
 continue;
 }
-var wounded=aiMine.filter(function(m){return m.hp<=m.maxHp*0.5})
+var wounded=aiMine.filter(function(m){return m.hp<=m.maxHp*(aiRace==="verdant"?0.7:0.5)})
 .sort(function(a,b){return b.atk-a.atk})[0];
 if(wounded){
 var botHealCost=genericMagicCost(owner);
-consumeMagic(owner,botHealCost);heal(wounded,20);
+consumeMagic(owner,botHealCost);heal(wounded,genericHealAmt(owner));
 addLog("foe",pname(owner)+"用魔法治療 "+wounded.name+(botHealCost===0?"（虛空共鳴，免費）":"")+"。");
+render();await sleep(550);if(seq!==S.seq||S.over)return;
+continue;
+}
+/* 虛空／日冕機器人也會用通用強化：有攻擊紋章且打得到目標時強化最強怪獸 */
+var buffTarget=aiMine.filter(function(m){return m.buff===0&&S.players[owner].crests.attack>0&&Object.keys(attackTargets(m)).length})
+.sort(function(a,b){return b.atk-a.atk})[0];
+if(buffTarget&&(aiRace==="voidborn"||aiRace==="solar")){
+var botBuffCost=genericMagicCost(owner);
+consumeMagic(owner,botBuffCost);buffTarget.buff+=genericBuffAmt(owner);
+addLog("foe",pname(owner)+"用魔法強化 "+buffTarget.name+"，本回合攻擊 +"+genericBuffAmt(owner)+(botBuffCost===0?"（虛空共鳴，免費）":"")+"。");
 render();await sleep(550);if(seq!==S.seq||S.over)return;
 continue;
 }
@@ -2153,7 +2316,11 @@ var lordTargets=tkeys.map(function(k){return tg[k]})
 .sort(function(a,b){return S.players[+a.slice(4)].lordHp-S.players[+b.slice(4)].lordHp});
 if(lordTargets.length){doAttack(m,lordTargets[0]);acted=true;break}
 var targets=tkeys.map(function(k){return S.monsters.find(function(z){return z.id===tg[k]})})
-.filter(Boolean).sort(function(a,b){var ea=a.hp/(terrainAt(a.x,a.y)===3?1-FOREST_DODGE:1),eb=b.hp/(terrainAt(b.x,b.y)===3?1-FOREST_DODGE:1);return ea-eb});
+.filter(Boolean).sort(function(a,b){
+/* 日冕優先打能擊破的（觸發返還）；森靈受傷時優先打能擊破的吸血續命；其餘打血最少 */
+var killA=simulateHits(m,a).hits===1?0:1,killB=simulateHits(m,b).hits===1?0:1;
+if((aiRace==="solar"||(aiRace==="verdant"&&m.hp<m.maxHp))&&killA!==killB)return killA-killB;
+var ea=a.hp/(terrainAt(a.x,a.y)===3?1-FOREST_DODGE:1),eb=b.hp/(terrainAt(b.x,b.y)===3?1-FOREST_DODGE:1);return ea-eb});
 if(targets.length){doAttack(m,targets[0]);acted=true;break}
 }
 if(acted){render();await sleep(720);continue}
@@ -2185,8 +2352,15 @@ var lp=lordPos(o);
 d=Math.min(d,Math.abs(x-lp.x)+Math.abs(y-lp.y));
 });
 var gain=cur-d;
-if(gain>0&&(!bestMove||gain>bestMove.gain||(gain===bestMove.gain&&reach[k]<bestMove.cost)))
-bestMove={m:m,x:x,y:y,cost:reach[k],gain:gain};
+if(gain>0){
+var raceBonus=0;
+if(aiRace==="verdant"&&terrainAt(x,y)===3)raceBonus+=2; /* 森靈往森林站 */
+if(aiRace==="forge"&&adjacentMonsters({x:x,y:y,id:m.id},owner).some(function(o){return o.kind!=="chest"}))raceBonus+=2; /* 星鑄抱團盾牆 */
+if(aiRace==="voidborn"&&m.passive==="ranged"&&d>=2)raceBonus+=1; /* 虛空遠程保持距離放技能 */
+var totalGain=gain+raceBonus;
+if(!bestMove||totalGain>bestMove.gain||(totalGain===bestMove.gain&&reach[k]<bestMove.cost))
+bestMove={m:m,x:x,y:y,cost:reach[k],gain:totalGain};
+}
 });
 });
 if(bestMove){
@@ -2255,7 +2429,7 @@ function onMagicCrestTap(){
 if(!S||S.over)return;
 var n=S.players[MY].crests.magic;
 if(S.turn!==MY||S.phase!=="action"){
-addLog("sys","✧ 魔法紋章在「行動階段」使用（擲骰、召喚展開完成之後）：點自己的怪獸，可發動牠的專屬技能（花 1–2 枚），或通用「治癒 +20 HP」／「強化 攻+20」（各 1 枚）。你目前有 "+n+" 枚，可累積、不會消失。");
+addLog("sys","✧ 魔法紋章在「行動階段」使用（擲骰、召喚展開完成之後）：點自己的怪獸，可發動牠的專屬技能（花 1–2 枚），或通用「治癒 +"+genericHealAmt(MY)+" HP」／「強化 攻+"+genericBuffAmt(MY)+"」（各 1 枚）。你目前有 "+n+" 枚，可累積、不會消失。");
 return;
 }
 if(n<1){
@@ -2273,7 +2447,7 @@ if(sel){addLog("sys","已選 "+sel.name+"：點下方專屬技能按鈕，或通
 }
 mine.sort(function(a,b){return (a.hp/a.maxHp)-(b.hp/b.maxHp)||b.atk-a.atk});
 selectMonster(mine[0]);
-addLog("sys","已幫你選 "+mine[0].name+"：點下方牠的專屬技能，或通用「✧ 治癒 +20」／「✧ 強化 攻+20」。");
+addLog("sys","已幫你選 "+mine[0].name+"：點下方牠的專屬技能，或通用「✧ 治癒 +"+genericHealAmt(MY)+"」／「✧ 強化 攻+"+genericBuffAmt(MY)+"」。");
 }
 /* ===== 怪獸／領主資訊卡（點棋子查看，含還要打幾下） ===== */
 function inspectTarget(){
@@ -2297,11 +2471,11 @@ return '<div class="inspectcard'+(owner===MY?" mine":"")+'">'
 +'<span class="inspname">'+pnameHtml(owner)+'的領主<small>（'+raceOf(owner).name+(owner===MY?"・你":S.players[owner].type==="bot"?"・機器人":"")+'）</small></span>'
 +'<button class="inspclose" id="bInspClose" aria-label="關閉資訊">✕</button></div>'
 +'<div class="inspstats"><span class="stat">♥ 剩 '+hearts+' / 4</span>'
-+'<span class="stat">'+raceOf(owner).buff+'</span></div>'
++'<span class="stat">'+raceOf(owner).buff+'</span><span class="stat">'+raceTraitShort(owner)+'</span></div>'
 +(!S.players[owner].alive?'<div class="hitsline">此領主已被攻陷，玩家淘汰</div>'
 :owner!==MY
 ?'<div class="hitsline">領主每次被攻擊固定 −1 ♥，還要打 '+hearts+' 下攻陷'+pnameHtml(owner)+'</div>'
-+'<div class="inspdesc">領主有騎士守衛（攻 20／HP 40／堅甲，可在領主周圍 2 格內移動攔截、攻擊相鄰敵人）。近戰怪獸要先踏上領主周圍的敵方道路（移動花 2 枚）才能攻擊；遠程怪獸距離 2 就能打。</div>'
++'<div class="inspdesc">領主有騎士守衛（攻 '+guardStats(owner).atk+'／HP '+guardStats(owner).hp+'／堅甲，可在領主周圍 2 格內移動攔截、攻擊相鄰敵人）。'+raceOf(owner).trait+' 近戰怪獸要先踏上領主周圍的敵方道路（移動花 2 枚）才能攻擊；遠程怪獸距離 2 就能打。</div>'
 :'<div class="hitsline">你的領主還能承受 '+hearts+' 次直擊</div>')
 +(canHit?'<button class="btn danger small" id="bInspAttack">⚔ 用 '+escapeHtml(selAtk.name)+' 攻擊領主（花 1 攻擊紋章）</button>':"")
 +'</div>';
@@ -2342,7 +2516,8 @@ return '<div class="inspectcard'+(m.owner===MY?" mine":"")+'">'
 +(statusText(m).length?'<span class="stat">'+statusText(m).join("・")+'</span>':"")+'</div>'
 +'<div class="hitsline">'+nHits+'</div>'
 +'<div class="inspdesc">'+(ndef.desc||"")
-+(m.kind!=="chest"?'<br>被動「'+PASSIVE[m.passive].name+'」：'+PASSIVE[m.passive].desc:"")+'</div>'
++(m.kind!=="chest"?'<br>被動「'+PASSIVE[m.passive].name+'」：'+PASSIVE[m.passive].desc:"")
++(m.kind==="guard"?'<br>'+raceOf(m.owner).icon+' '+raceTraitShort(m.owner):"")+'</div>'
 +(nCanOpen?'<button class="btn small" id="bInspOpen">🎁 用 '+escapeHtml(nsel.name)+' 開啟寶箱</button>':"")
 +(nCanAttack?'<button class="btn danger small" id="bInspAttack">⚔ 用 '+escapeHtml(nsel.name)+' 攻擊（花 1 攻擊紋章）</button>':"")
 +'</div>';
@@ -2378,7 +2553,8 @@ return '<div class="inspectcard'+(m.owner===MY?" mine":"")+'">'
 +(statuses.length?'<span class="stat">'+statuses.join("・")+'</span>':"")+'</div>'
 +'<div class="hitsline">'+hitsLine+'</div>'
 +'<div class="inspdesc">被動「'+PASSIVE[m.passive].name+'」：'+PASSIVE[m.passive].desc
-+'<br>專屬技能 ✧'+skillCost(m)+'「'+m.skill.name+'」：'+m.skill.desc
++'<br>'+raceOf(m.owner).icon+' '+raceTraitShort(m.owner)
++'<br>專屬技能 ✧'+skillCost(m)+'「'+skillOf(m).name+'」：'+skillOf(m).desc
 +(terrainInfo(m.x,m.y)?'<br>所在'+terrainInfo(m.x,m.y).name+'：'+terrainInfo(m.x,m.y).desc:'')+'</div>'
 +(canAttack?'<button class="btn danger small" id="bInspAttack">⚔ 用 '+escapeHtml(selM.name)+' 攻擊（花 1 攻擊紋章）</button>':"")
 +'</div>';
@@ -2644,14 +2820,15 @@ sel.innerHTML='<div class="inforow"><b>'+(selM.kind==="guard"?'領主守衛・':
 +'<span>攻 '+effectiveAtk(selM)+(selM.buff?"（含強化 +"+selM.buff+"）":"")+(auraBonus(selM)?"（含鼓舞 +10）":"")+'</span>'
 +'<span>HP '+selM.hp+'/'+selM.maxHp+'</span>'
 +'<span>'+PASSIVE[selM.passive].name+'：'+PASSIVE[selM.passive].desc+'</span>'
-+(statusText(selM).length?'<span>'+statusText(selM).join("・")+'</span>':"")+'</div>'
++(statusText(selM).length?'<span>'+statusText(selM).join("・")+'</span>':"")
++'<span>'+raceOf(selM.owner).icon+' '+raceTraitShort(selM.owner)+'</span></div>'
  +(selM.skill
-?'<div class="skillrow"><span>✧'+skillCost(selM)+' 專屬「'+selM.skill.name+'」：'+selM.skill.desc+'</span>'
-+'<button class="btn small skill" id="bSkill" '+(skillOk?"":"disabled")+'>發動「'+selM.skill.name+'」</button>'
+?'<div class="skillrow"><span>✧'+skillCost(selM)+' 專屬「'+skillOf(selM).name+'」：'+skillOf(selM).desc+'</span>'
++'<button class="btn small skill" id="bSkill" '+(skillOk?"":"disabled")+'>發動「'+skillOf(selM).name+'」</button>'
 +(skillWhy?'<span class="magictip">'+skillWhy+'</span>':'<span class="magictip">魔法紋章 ×'+magicN+'</span>')+'</div>'
 :'<div class="skillrow"><span>騎士守衛沒有專屬技能；點綠點可在領主周圍 2 格內移動（每格 1 移動紋章），點紅框敵人可攻擊（花 1 攻擊紋章），魔法紋章可治癒／強化牠。</span></div>')
-+'<div class="inforow"><button class="btn small magic" id="bHeal" '+(magicN<genericMagicCost(MY)||selM.hp>=selM.maxHp?"disabled":"")+'>✧ 通用治癒 +20 HP'+(selM.hp>=selM.maxHp?"（HP 已滿）":(genericMagicCost(MY)===0?"（虛空共鳴，免費）":"（花 1 魔法）"))+'</button>'
-+'<button class="btn small magic" id="bBuff" '+(magicN<genericMagicCost(MY)?"disabled":"")+'>✧ 通用強化 攻+20'+(genericMagicCost(MY)===0?"（虛空共鳴，免費）":"（花 1 魔法）")+'</button>'
++'<div class="inforow"><button class="btn small magic" id="bHeal" '+(magicN<genericMagicCost(MY)||selM.hp>=selM.maxHp?"disabled":"")+'>✧ 通用治癒 +'+genericHealAmt(MY)+' HP'+(selM.hp>=selM.maxHp?"（HP 已滿）":(genericMagicCost(MY)===0?"（虛空共鳴，免費）":"（花 1 魔法）"))+'</button>'
++'<button class="btn small magic" id="bBuff" '+(magicN<genericMagicCost(MY)?"disabled":"")+'>✧ 通用強化 攻+'+genericBuffAmt(MY)+(genericMagicCost(MY)===0?"（虛空共鳴，免費）":"（花 1 魔法）")+'</button>'
 +(magicN<1&&genericMagicCost(MY)>0?'<span class="magictip">沒有魔法紋章：擲 Lv2／Lv4 骰的 ✧ 魔法面可獲得</span>':"")+'</div>'
 +(targetChips?'<div class="targetchips">'+targetChips+'</div>'
 :(S.players[MY].crests.attack>0?'<div class="inforow"><span>目前沒有可攻擊目標（移動靠近敵人，或點敵方怪獸看資訊）</span></div>'
@@ -2663,16 +2840,16 @@ var bh=$("bHeal"),bb=$("bBuff");
 if(bh)bh.onclick=function(){
 var healCost=genericMagicCost(MY);
 if(S.players[MY].crests.magic<healCost||selM.hp>=selM.maxHp)return;
-consumeMagic(MY,healCost);S.actedThisTurn=true;heal(selM,20);
+consumeMagic(MY,healCost);S.actedThisTurn=true;heal(selM,genericHealAmt(MY));
 addLog("me",(healCost===0?"虛空共鳴免費治癒 ":"消耗 1 枚魔法紋章治癒 ")+selM.name+"（魔法紋章剩 "+S.players[MY].crests.magic+" 枚）。");
 sfx("summon");render();
 };
 if(bb)bb.onclick=function(){
 var buffCost=genericMagicCost(MY);
 if(S.players[MY].crests.magic<buffCost)return;
-consumeMagic(MY,buffCost);S.actedThisTurn=true;selM.buff+=20;
-addLog("me",(buffCost===0?"虛空共鳴免費強化（魔法紋章剩 ":"消耗 1 枚魔法紋章（剩 ")+S.players[MY].crests.magic+" 枚），"+selM.name+" 被魔法強化，本回合攻擊 +20（攻 "+effectiveAtk(selM)+"）！");
-floatText(selM.x,selM.y,"攻+20","magic");sfx("summon");render();
+consumeMagic(MY,buffCost);S.actedThisTurn=true;selM.buff+=genericBuffAmt(MY);
+addLog("me",(buffCost===0?"虛空共鳴免費強化（魔法紋章剩 ":"消耗 1 枚魔法紋章（剩 ")+S.players[MY].crests.magic+" 枚），"+selM.name+" 被魔法強化，本回合攻擊 +"+genericBuffAmt(MY)+"（攻 "+effectiveAtk(selM)+"）！");
+floatText(selM.x,selM.y,"攻+"+genericBuffAmt(MY),"magic");sfx("summon");render();
 };
 Array.prototype.forEach.call(sel.querySelectorAll(".targetchip"),function(chip){
 chip.onclick=function(){
@@ -4118,7 +4295,7 @@ state.players.forEach(function(pl){
 pl.name=cleanPlayerName(pl.name,"玩家");
 if(!RACES[pl.race])pl.race="solar";
 if(pl.type!=="bot"&&pl.type!=="online")pl.type="human";
-pl.alive=!!pl.alive;pl.lordHp=Math.max(0,Math.min(4,num(pl.lordHp,4)));pl.voidUsed=!!pl.voidUsed;
+pl.alive=!!pl.alive;pl.lordHp=Math.max(0,Math.min(4,num(pl.lordHp,4)));pl.voidUsed=!!pl.voidUsed;pl.solarRefundUsed=!!pl.solarRefundUsed;
 pl.crests=pl.crests||{};
 ["move","attack","defense","magic"].forEach(function(k){pl.crests[k]=Math.max(0,Math.min(99,num(pl.crests[k],0)))});
 pl.pool=pl.pool||{};
@@ -4142,6 +4319,8 @@ m.owner=isNeutral(m)?-1:Math.max(0,Math.min(CONFIG.playerCount-1,num(m.owner,0))
 m.x=num(m.x,0);m.y=num(m.y,0);m.hp=num(m.hp,1);m.maxHp=Math.max(1,num(m.maxHp,def.hp));
 m.atk=Math.max(0,num(m.atk,def.atk));m.buff=num(m.buff,0);m.poison=num(m.poison,0);
 m.id=num(m.id,0);m.shield=!!m.shield;m.stunned=!!m.stunned;m.movedThisTurn=!!m.movedThisTurn;
+m.poisonBy=(m.poisonBy===undefined||m.poisonBy===null)?undefined:Math.max(-1,Math.min(CONFIG.playerCount-1,num(m.poisonBy,-1)));
+m.tickRound=num(m.tickRound,0);
 return m.x>=0&&m.x<w&&m.y>=0&&m.y<h;
 });
 state.log=(Array.isArray(state.log)?state.log:[]).slice(-60).map(function(l){
@@ -4430,7 +4609,7 @@ $("raceCards").innerHTML=RACE_ORDER.map(function(r){
 var race=RACES[r];
 return '<button type="button" class="racecard'+(SETUP.slots[setupSeat()].race===r?" sel":"")+'" data-race="'+r+'">'
 +'<span class="ricon" style="background:'+race.color+'">'+race.icon+'</span>'
-+'<span><b>'+race.name+'</b><br><span class="rbuff">'+race.buff+'</span><p>'+race.lore+'</p></span></button>';
++'<span><b>'+race.name+'</b><br><span class="rbuff">'+race.buff+'</span><span class="rtrait">'+race.trait+'</span><span class="rstyle">'+race.style+'</span><p>'+race.lore+'</p></span></button>';
 }).join("");
 Array.prototype.forEach.call($("raceCards").querySelectorAll(".racecard"),function(card){
 card.onclick=function(){SETUP.slots[setupSeat()].race=card.dataset.race;beep(700,.06,"sine",.06);
@@ -4548,18 +4727,18 @@ $("rulesBody").innerHTML=
 +"<li>✦ <b>召喚紋章</b>：每顆骰子 3 面，湊齊才能召喚；只在擲出的當回合有效。</li>"
 +"<li>➤ <b>移動紋章</b>：怪獸沿道路移動的花費——自己的路每格 1 枚，踏上敵方道路每格 2 枚（飛行一律 1 枚）。</li>"
 +"<li>⚔ <b>攻擊紋章</b>：發動一次攻擊花 1 枚，傷害＝怪獸攻擊力；打領主固定扣 1 顆心。</li>"
-+"<li>⛨ <b>防禦紋章</b>：怪獸受擊時自動消耗 1 枚，傷害 −20。</li>"
-+"<li>✧ <b>魔法紋章</b>：Lv2／Lv4 骰擲出，可累積。行動階段點自己的怪獸使用：專屬技能（花 1–2 枚）或通用「治癒 +20 HP」「強化 攻+20」（各 1 枚）。</li>"
++"<li>⛨ <b>防禦紋章</b>：怪獸受擊時自動消耗 1 枚，傷害 −20（星鑄機甲 −30，且每回合自動補給）。</li>"
++"<li>✧ <b>魔法紋章</b>：Lv2／Lv4 骰擲出，可累積。行動階段點自己的怪獸使用：專屬技能（花 1–2 枚，數值依種族修正）或通用「治癒 +20 HP」（森靈 +30）／「強化 攻+20」（虛空 +30），各 1 枚。</li>"
 +"<li><b>星脈之路</b>：召喚時展開的六格道路，怪獸只能沿道路移動；鋪路方向決定進攻路線，也能封住對方的展開位置。</li>"
 +"<li><b>領主</b>：每位玩家的本體，4 顆心，被打掉就淘汰。</li>"
-+"<li><b>騎士守衛</b>：領主兩側各一名（攻 20／HP 40／堅甲），可在領主周圍 2 格內移動攔截、攻擊相鄰敵人；陣亡不復活。</li>"
++"<li><b>騎士守衛</b>：領主兩側各一名（攻 20／HP 40／堅甲；日冕攻 30、森靈 HP 50、星鑄 HP 60），可在領主周圍 2 格內移動攔截、攻擊相鄰敵人；陣亡不復活。</li>"
 +"<li><b>被動能力</b>：每隻怪獸天生一項——"
 +Object.keys(PASSIVE).map(function(k){return PASSIVE[k].name+"（"+PASSIVE[k].desc+"）"}).join("、")+"。</li>"
 +"<li><b>專屬技能</b>：每隻怪獸一招魔法技能（治癒、龍息、麻痺、補紋章等），寫在召喚卡與資訊卡上；點任何怪獸或領主可看完整資訊與還需幾下擊破。</li>"
-+"<li><b>種族強化</b>：開始前選種族，全程生效（機器人也一樣）——"
-+RACE_ORDER.map(function(r){return RACES[r].name+"："+RACES[r].buff}).join("；")+"。</li>"
++"<li><b>種族專屬搭配</b>：同樣 15 隻怪獸，開始前選種族等於選打法，全程生效（機器人也一樣，召喚卡與資訊卡會寫出修正後能力）——"
++RACE_ORDER.map(function(r){return "<b>"+RACES[r].name+"</b>："+RACES[r].buff+"。"+RACES[r].trait+" "+RACES[r].style}).join("<br>")+"</li>"
 +"<li><b>湖泊</b>：不能展開道路、地面怪獸不能通行；飛行怪獸可直接飛越停留。</li>"
-+"<li><b>森林</b>：展開成道路後才能走；站在裡面有 25% 機率閃避直接攻擊。</li>"
++"<li><b>森林</b>：展開成道路後才能走；站在裡面有 25% 機率閃避直接攻擊；森靈怪獸站在森林回復再 +10，是森靈主場。</li>"
 +"<li><b>沼澤</b>：展開成道路後才能走；回合開始站在沼澤 −10 HP（飛行除外）。</li>"
 +"<li><b>野怪</b>：中場不移動的怪物，擋住展開格；擊敗得隨機 1 枚紋章。</li>"
 +"<li><b>野外寶箱</b>：走到相鄰格點開——得紋章獎勵，或變成寶箱怪咬你一口（之後不移動，擊敗才能通過）。</li>"
