@@ -467,9 +467,9 @@ font-size:13px;line-height:1.65;margin-top:9px}
 </div>
 <div class="terrainlegend" aria-label="天然地形說明">
 <span><b class="tchip lake">湖</b>湖泊不可展開・飛行免鋪路可飛越</span>
-<span><b class="tchip forest">森</b>森林須展開才可走・移動+1・閃避25%</span>
-<span><b class="tchip swamp">沼</b>沼澤須展開才可走・移動+1・回合−10HP</span>
-<span><b class="tchip guard">衛</b>領主兩側騎士守衛・攻20 HP40・不能移動</span>
+<span><b class="tchip forest">森</b>森林須展開才可走・閃避25%</span>
+<span><b class="tchip swamp">沼</b>沼澤須展開才可走・回合−10HP</span>
+<span><b class="tchip guard">衛</b>領主騎士守衛・攻20 HP40・領主周邊2格可移動</span>
 <span><b class="tchip wild">野</b>野怪不移動・擊敗得隨機紋章</span>
 <span><b class="tchip chest">箱</b>寶箱：相鄰點開・得紋章或變寶箱怪</span>
 </div>
@@ -523,8 +523,8 @@ font-size:13px;line-height:1.65;margin-top:9px}
 <li>走到對方領主旁攻擊，打掉 3 顆心就獲勝；4 人混戰中領主倒下即淘汰，最後存活者獲勝。</li>
 <li><b>種族強化</b>：日冕人族怪獸攻 +10；森靈族 HP +10、回復 +10；虛空魔族開局魔法 +2、專屬技能消耗 −1；星鑄機甲開局防禦 +2、防禦紋章減傷 30。</li>
 <li><b>難度</b>只影響機器人：簡單攻 −10、鋪路較隨機；普通原始數值；困難 HP +10、鋪路近最佳、開局紋章各 +1 並有 1 次重擲。詳見開始畫面與規則。</li>
-<li><b>大地圖＋天然地形</b>：2 人 13×20、4 人 19×19，領主距離拉長，不再兩回合就打到對方家門口。地形只剩三種：<b>湖泊</b>（局部水域、不橫跨地圖，不能展開道路，地面怪獸不能通行，飛行怪獸不需道路即可飛越並停在湖面）、<b>森林</b>（骰子可展開，展開成道路後才能走；移動 +1，站在裡面有 25% 機率閃避直接攻擊）、<b>沼澤</b>（骰子可展開，展開成道路後才能走；移動 +1、回合開始 −10 HP，負面效果不變）；地形旋轉對稱生成，雙方條件相同。</li>
-<li><b>領主守衛</b>：每位領主兩側固定站著兩名<b>騎士</b>（攻 20／HP 40／堅甲），不能移動，但可以攻擊相鄰敵人；想打領主得先過騎士這一關，或從正面道路進攻。</li>
+<li><b>大地圖＋天然地形</b>：2 人 13×20、4 人 19×19，領主距離拉長，不再兩回合就打到對方家門口。地形只剩三種：<b>湖泊</b>（局部水域、不橫跨地圖，不能展開道路，地面怪獸不能通行，飛行怪獸不需道路即可飛越並停在湖面）、<b>森林</b>（骰子可展開，展開成道路後才能走，移動不加價；站在裡面有 25% 機率閃避直接攻擊）、<b>沼澤</b>（骰子可展開，展開成道路後才能走，移動不加價；回合開始 −10 HP）；地形旋轉對稱生成，雙方條件相同。</li>
+<li><b>領主守衛</b>：每位領主兩側各站一名<b>騎士</b>（攻 20／HP 40／堅甲），可在<b>領主周圍 2 格內移動</b>布防（不需道路，每格 1 移動紋章），也能攻擊相鄰敵人；想打領主得先過騎士這一關。</li>
 <li><b>野怪</b>：地圖中場散布野怪（不移動、會擋住展開格），哪一方擊敗就獲得<b>隨機 1 枚紋章</b>（移動／攻擊／防禦／魔法）。</li>
 <li><b>野外寶箱</b>：怪獸走到寶箱相鄰格後點寶箱開啟——可能開出紋章獎勵，也可能變成<b>寶箱怪</b>（攻 30／HP 30）立刻咬開箱怪獸一口（只咬這一次、不能移動）；之後要花攻擊紋章擊敗牠才能通過該格，或繞路展開。</li>
 <li><b>攻擊動畫</b>：每隻怪獸攻擊方式不同——斬擊、爪擊、骨刺、箭矢、魔法彈、龍息、聖光、黏液、藤蔓、超音波等，專屬技能、召喚與移動也有各自特效。</li>
@@ -622,8 +622,8 @@ function boardSizeFor(count){return BOARD_SIZES[count]||BOARD_SIZES[2]}
 var FOREST_DODGE=0.25;
 var TERRAIN={
 2:{key:"lake",name:"湖泊",glyph:"湖",block:true,desc:"局部水域，不橫跨地圖：不能展開道路，地面怪獸不能通行；飛行怪獸不需展開道路即可飛越並停在湖面（每格 1 移動紋章）"},
-3:{key:"forest",name:"森林",glyph:"森",desc:"骰子可以展開到森林，展開成道路後才能走；移動進入 +1 移動紋章，站在森林中的怪獸有 25% 機率閃避直接攻擊"},
-4:{key:"swamp",name:"沼澤",glyph:"沼",desc:"骰子可以展開到沼澤，展開成道路後才能走；移動進入 +1 移動紋章，回合開始站在沼澤 −10 HP（飛行除外）"}
+3:{key:"forest",name:"森林",glyph:"森",desc:"骰子可以展開到森林，展開成道路後才能走（移動花費與一般道路相同、不加價）；站在森林中的怪獸有 25% 機率閃避直接攻擊"},
+4:{key:"swamp",name:"沼澤",glyph:"沼",desc:"骰子可以展開到沼澤，展開成道路後才能走（移動花費與一般道路相同、不加價）；回合開始站在沼澤 −10 HP（飛行除外）"}
 };
 var CREST={
 summon:{icon:"✦",name:"召喚"},
@@ -693,9 +693,10 @@ var ATTACK_FX={
 ATTACK_FX["領主騎士"]={kind:"slash",color:"#bcd2ff",label:"守衛斬擊"};
 ATTACK_FX["寶箱怪"]={kind:"claw",color:"#ffb27a",label:"寶箱怪撕咬"};
 function attackFxFor(name){return ATTACK_FX[name]||{kind:"slash",color:"#ffd76a",label:"攻擊"}}
-/* ===== 領主守衛／野怪／寶箱（中立單位，不移動） ===== */
-var GUARD_DEF={kind:"guard",name:"領主騎士",glyph:"衛",lv:0,atk:20,hp:40,passive:"armor",skill:null,immobile:true,
-color:"linear-gradient(150deg,#8fa3c9,#42557d)",desc:"領主的貼身騎士，固定守在領主兩側：不能移動，但可攻擊相鄰敵人（花攻擊紋章）。"};
+/* ===== 領主守衛（可在領主周邊移動）／野怪／寶箱（不移動） ===== */
+var GUARD_RANGE=2; /* 守衛可移動範圍：與自己領主的曼哈頓距離 ≤2 */
+var GUARD_DEF={kind:"guard",name:"領主騎士",glyph:"衛",lv:0,atk:20,hp:40,passive:"armor",skill:null,
+color:"linear-gradient(150deg,#8fa3c9,#42557d)",desc:"領主的貼身騎士，開局守在領主兩側：可在領主周圍 2 格內移動布防（不需道路，每格花 1 移動紋章），也可攻擊相鄰敵人（花攻擊紋章）。"};
 var WILD_DEFS=[
 {kind:"wild",name:"荒野野豬",glyph:"豬",lv:0,atk:20,hp:30,passive:"thorns",skill:null,immobile:true,color:"linear-gradient(150deg,#c98a5c,#7d4a24)",desc:"盤據在野外的野豬，不會移動；被攻擊會以獠牙反傷。擊敗牠獲得隨機 1 枚紋章。"},
 {kind:"wild",name:"岩石巨人",glyph:"岩",lv:0,atk:30,hp:50,passive:"armor",skill:null,immobile:true,color:"linear-gradient(150deg,#9a8a7a,#57493a)",desc:"沉睡的岩石巨人，不會移動，堅甲讓牠很耐打。擊敗牠獲得隨機 1 枚紋章。"},
@@ -1235,19 +1236,21 @@ function isLordCell(x,y){return lordOwnerAt(x,y)>=0}
 function walkable(m,x,y){
 if(!inB(x,y)||isLordCell(x,y)||monsterAt(x,y))return false;
 var tc=terrainAt(x,y);
+if(m.kind==="guard"){
+/* 守衛在領主周邊移動：不需道路（開局兩側旁沒有可走的道路格），但不能離開領主周圍 GUARD_RANGE 格、不能進湖泊 */
+var lp=lordPos(m.owner);
+return tc!==2&&Math.abs(lp.x-x)+Math.abs(lp.y-y)<=GUARD_RANGE;
+}
 if(S.path[idx(x,y)]!==0)return true; /* 有道路才能走：森林／沼澤須先展開成道路 */
 return tc===2&&m.passive==="fly"; /* 湖泊不須展開，飛行怪獸可直接飛越並停在湖面；地面怪獸不可通行 */
 }
 function stepCost(m,x,y){
-if(m.passive==="fly")return 1;
-var cost=S.path[idx(x,y)]===m.owner+1?1:2;
-var tc=terrainAt(x,y);
-if(tc===3||tc===4)cost+=1; /* 森林／沼澤移動 +1 */
-return cost;
+if(m.kind==="guard"||m.passive==="fly")return 1; /* 守衛在領主周邊每格 1 枚；飛行一律 1 枚 */
+return S.path[idx(x,y)]===m.owner+1?1:2; /* 自己的路 1 枚、敵方道路 2 枚；森林／沼澤不加價 */
 }
 /* BFS：回傳 {idx:cost}（疾走：每回合第一次移動總消耗 −1） */
 function reachableCells(m,budget){
-if(m.stunned||m.immobile)return {}; /* 騎士守衛／野怪／寶箱怪不能移動 */
+if(m.stunned||m.immobile)return {}; /* 野怪／寶箱怪不能移動（騎士守衛可在領主周邊移動） */
 var discount=(m.passive==="swift"&&!m.movedThisTurn)?1:0;
 var searchBudget=budget+discount;
 var res={},best={},q=[{x:m.x,y:m.y,c:0}];
@@ -1992,7 +1995,7 @@ S.players[MY].crests.move-=S.reachable[k];
 var mvFrom={x:sel.x,y:sel.y};
 sel.x=x;sel.y=y;sel.movedThisTurn=true;S.actedThisTurn=true;sfx("move");
 emitFx({type:"move",name:sel.name,owner:MY,fx:mvFrom.x,fy:mvFrom.y,tx:x,ty:y});
-addLog("me",sel.name+" 沿星脈之路前進。");
+addLog("me",sel.kind==="guard"?sel.name+" 在領主周邊移動布防。":sel.name+" 沿星脈之路前進。");
 refreshSelection();render();return;
 }
 }
@@ -2127,6 +2130,19 @@ if(S.players[owner].crests.move>0){
 var bestMove=null;
 mine.forEach(function(m){
 var reach=reachableCells(m,S.players[owner].crests.move);
+if(m.kind==="guard"){
+/* 機器人守衛不浪費移動紋章推進：只有能移到敵人相鄰格攔截（且手上有攻擊紋章）才移動，下一步就攻擊 */
+if(S.players[owner].crests.attack<1)return;
+Object.keys(reach).forEach(function(k){
+var gx=k%W,gy=Math.floor(k/W);
+var nearFoe=S.monsters.some(function(o){
+return o.owner!==owner&&o.kind!=="chest"&&Math.abs(o.x-gx)+Math.abs(o.y-gy)===1;
+});
+if(nearFoe&&(!bestMove||3>bestMove.gain||(3===bestMove.gain&&reach[k]<bestMove.cost)))
+bestMove={m:m,x:gx,y:gy,cost:reach[k],gain:3};
+});
+return;
+}
 var cur=distToFoeLord(m);
 Object.keys(reach).forEach(function(k){
 var x=k%W,y=Math.floor(k/W);
@@ -2147,7 +2163,7 @@ var botFrom={x:bestMove.m.x,y:bestMove.m.y};
 bestMove.m.x=bestMove.x;bestMove.m.y=bestMove.y;bestMove.m.movedThisTurn=true;
 sfx("move");
 emitFx({type:"move",name:bestMove.m.name,owner:owner,fx:botFrom.x,fy:botFrom.y,tx:bestMove.x,ty:bestMove.y});
-addLog("foe",bestMove.m.name+" 沿星脈之路逼近！");
+addLog("foe",bestMove.m.kind==="guard"?bestMove.m.name+" 移到領主周邊攔截敵人！":bestMove.m.name+" 沿星脈之路逼近！");
 render();await sleep(620);continue;
 }
 }
@@ -2253,7 +2269,7 @@ return '<div class="inspectcard'+(owner===MY?" mine":"")+'">'
 +(!S.players[owner].alive?'<div class="hitsline">此領主已被攻陷，玩家淘汰</div>'
 :owner!==MY
 ?'<div class="hitsline">領主每次被攻擊固定 −1 ♥，還要打 '+hearts+' 下攻陷'+pnameHtml(owner)+'</div>'
-+'<div class="inspdesc">領主兩側有騎士守衛（攻 20／HP 40／堅甲，不能移動但會反擊相鄰敵人）。近戰怪獸要先踏上領主周圍的敵方道路（移動花 2 枚）才能攻擊；遠程怪獸距離 2 就能打。</div>'
++'<div class="inspdesc">領主有騎士守衛（攻 20／HP 40／堅甲，可在領主周圍 2 格內移動攔截、攻擊相鄰敵人）。近戰怪獸要先踏上領主周圍的敵方道路（移動花 2 枚）才能攻擊；遠程怪獸距離 2 就能打。</div>'
 :'<div class="hitsline">你的領主還能承受 '+hearts+' 次直擊</div>')
 +(canHit?'<button class="btn danger small" id="bInspAttack">⚔ 用 '+escapeHtml(selAtk.name)+' 攻擊領主（花 1 攻擊紋章）</button>':"")
 +'</div>';
@@ -2270,7 +2286,7 @@ if(m.kind==="chest"){
 nHits=nCanOpen?"你的 "+escapeHtml(nsel.name)+" 就在旁邊，點下方按鈕（或直接點寶箱）開啟！"
 :"把怪獸走到寶箱相鄰格，再點寶箱開啟（不花紋章）；也可以繞路不開";
 }else if(m.owner===MY){
-nHits="這是你的領主騎士：不能移動，行動階段點牠可攻擊相鄰敵人（花 1 攻擊紋章）";
+nHits="這是你的領主騎士：行動階段點牠，點綠點可在領主周圍 2 格內移動（每格 1 移動紋章），也可攻擊相鄰敵人（花 1 攻擊紋章）";
 }else{
 var nref=referenceAttacker(m);
 if(nref){
@@ -2290,7 +2306,7 @@ return '<div class="inspectcard'+(m.owner===MY?" mine":"")+'">'
 +'<div class="inspstats">'
 +(m.kind==="chest"?'<span class="stat">60% 紋章獎勵</span><span class="stat">40% 變寶箱怪咬一口</span>'
 :'<span class="stat">HP '+m.hp+' / '+m.maxHp+'</span><span class="stat">攻 '+effectiveAtk(m)+'</span>'
-+'<span class="stat">'+PASSIVE[m.passive].name+'</span><span class="stat">不能移動</span>')
++'<span class="stat">'+PASSIVE[m.passive].name+'</span>'+(m.kind==="guard"?'<span class="stat">領主周邊2格可移動</span>':'<span class="stat">不能移動</span>'))
 +(statusText(m).length?'<span class="stat">'+statusText(m).join("・")+'</span>':"")+'</div>'
 +'<div class="hitsline">'+nHits+'</div>'
 +'<div class="inspdesc">'+(ndef.desc||"")
@@ -2601,7 +2617,7 @@ sel.innerHTML='<div class="inforow"><b>'+(selM.kind==="guard"?'領主守衛・':
 ?'<div class="skillrow"><span>✧'+skillCost(selM)+' 專屬「'+selM.skill.name+'」：'+selM.skill.desc+'</span>'
 +'<button class="btn small skill" id="bSkill" '+(skillOk?"":"disabled")+'>發動「'+selM.skill.name+'」</button>'
 +(skillWhy?'<span class="magictip">'+skillWhy+'</span>':'<span class="magictip">魔法紋章 ×'+magicN+'</span>')+'</div>'
-:'<div class="skillrow"><span>騎士守衛不能移動、沒有專屬技能；點紅框敵人可攻擊（花 1 攻擊紋章），魔法紋章可治癒／強化牠。</span></div>')
+:'<div class="skillrow"><span>騎士守衛沒有專屬技能；點綠點可在領主周圍 2 格內移動（每格 1 移動紋章），點紅框敵人可攻擊（花 1 攻擊紋章），魔法紋章可治癒／強化牠。</span></div>')
 +'<div class="inforow"><button class="btn small magic" id="bHeal" '+(magicN<1||selM.hp>=selM.maxHp?"disabled":"")+'>✧ 通用治癒 +20 HP'+(selM.hp>=selM.maxHp?"（HP 已滿）":"（花 1 魔法）")+'</button>'
 +'<button class="btn small magic" id="bBuff" '+(magicN<1?"disabled":"")+'>✧ 通用強化 攻+20（花 1 魔法）</button>'
 +(magicN<1?'<span class="magictip">沒有魔法紋章：擲 Lv2／Lv4 骰的 ✧ 魔法面可獲得</span>':"")+'</div>'
@@ -2639,7 +2655,7 @@ bindInspect();
 }else{
 var hasMine=S.monsters.some(function(m){return m.owner===MY});
 hint.innerHTML="行動階段<small>"+(hasMine
-?"點自己的怪獸移動／攻擊（騎士守衛不能移動、可攻擊相鄰敵人）；走到寶箱相鄰格可點開寶箱；點敵方怪獸／野怪看還要打幾下"
+?"點自己的怪獸移動／攻擊（騎士守衛可在領主周圍 2 格內移動布防）；走到寶箱相鄰格可點開寶箱；點敵方怪獸／野怪看還要打幾下"
 :"場上還沒有你的怪獸；點敵方怪獸可先看資訊，結束回合等下一次召喚機會")+"</small>";
 var parts=[];
 if(S.players[MY].crests.magic>0){
@@ -4042,7 +4058,7 @@ var num=function(v,d){v=+v;return isFinite(v)?v:d};
 var clampX=function(v){return Math.max(0,Math.min(w-1,Math.floor(num(v,0))))};
 var clampY=function(v){return Math.max(0,Math.min(h-1,Math.floor(num(v,0))))};
 if(["attack","skill","summon","move","chest"].indexOf(fx.type)<0)return null;
-var def=ROSTER.find(function(r){return r.name===fx.name});
+var def=defByName(fx.name); /* 含守衛／野怪／寶箱怪，移動與攻擊動畫才播得出來 */
 var out={id:String(fx.id||"").slice(0,48),type:fx.type,
 kind:String(fx.kind||"").replace(/[^a-zA-Z]/g,"").slice(0,24),
 name:def?def.name:"",owner:Math.max(0,Math.min(CONFIG.playerCount-1,num(fx.owner,0))),
@@ -4507,12 +4523,12 @@ return "<li><b>"+DIFF_INFO[d].name+"</b>："+DIFF_INFO[d].lines.join("；")+"。
 +"</ul><p>你自己每局有 2 次命運重擲，開局移動 2／攻擊 1（再加種族加成）。</p>"
 + "<h4>2D 大地圖與天然地形</h4><p>地圖比以前大很多，領主距離拉長，需要鋪好幾次路、經營中場才能打到對方家門口。地圖可<b>拖曳移動、雙指縮放</b>（桌機可用 Ctrl+滾輪或雙擊），上方有縮小／放大／全圖／定位領主按鈕，右上角<b>小地圖</b>顯示全圖道路、怪獸、領主與目前可視範圍，點小地圖可跳轉視角；召喚、攻擊、移動發生在畫面外時，視角會自動跟過去。</p><ul>"
 +"<li><b>湖泊</b>：局部水域，<b>不橫跨地圖</b>；<b>不能展開道路</b>，地面怪獸不能通行，鋪路繞湖而行即可。飛行怪獸不需展開道路就能直接飛越湖面、停在湖上（每格 1 移動紋章）。</li>"
-+"<li><b>森林</b>：骰子<b>可以展開</b>到森林，展開成道路後才能走（沒鋪路的森林誰都不能進，飛行也一樣）；移動進入多花 <b>1 移動紋章</b>，站在森林中的怪獸有 <b>25% 機率閃避直接攻擊</b>（閃避成功時攻擊落空，聖盾／防禦紋章不消耗；專屬技能、爆裂波及、中毒與沼澤傷害不能閃避）。綠點旁的數字是移動到該格要花的移動紋章總數。</li>"
-+"<li><b>沼澤</b>：骰子<b>可以展開</b>到沼澤，展開成道路後才能走；負面效果維持：移動進入多花 <b>1 移動紋章</b>，回合開始時站在沼澤的怪獸 <b>−10 HP</b>（飛行怪獸除外）。</li>"
++"<li><b>森林</b>：骰子<b>可以展開</b>到森林，展開成道路後才能走（沒鋪路的森林誰都不能進，飛行也一樣）；移動花費與一般道路相同（自己的路每格 1 枚、敵方道路每格 2 枚，森林不加價），站在森林中的怪獸有 <b>25% 機率閃避直接攻擊</b>（閃避成功時攻擊落空，聖盾／防禦紋章不消耗；專屬技能、爆裂波及、中毒與沼澤傷害不能閃避）。綠點旁的數字是移動到該格要花的移動紋章總數。</li>"
++"<li><b>沼澤</b>：骰子<b>可以展開</b>到沼澤，展開成道路後才能走；移動花費與一般道路相同（沼澤不加價），負面效果只剩：回合開始時站在沼澤的怪獸 <b>−10 HP</b>（飛行怪獸除外）。</li>"
 +"<li>地形每局隨機生成，但以<b>旋轉對稱</b>配置，雙方地形條件完全相同；領主周圍一帶不會有地形，保證開局展開得了。</li>"
 +"</ul><p><b>攻擊動畫</b>依怪獸類型不同：史萊姆噴黏液、哥布林匕首連斬、小骷髏投骨刺、幼狼與獅鷲爪擊、骷髏騎士斬擊、暗影蝙蝠超音波、精靈弓手射箭、石像鬼岩石重砸、黑騎士暗黑斬、樹人藤蔓鞭擊、大法師魔法彈、混沌魔王混沌魔彈、紅龍龍息火焰、聖光天使聖光束；爆裂波及、毒牙、骨刺反傷、吸血、斬殺也都有對應特效，專屬技能、召喚展開與移動同樣有動畫。連線對戰時對手也看得到這些動畫。</p>"
 +"<h4>領主守衛・野怪・野外寶箱</h4><ul>"
-+"<li><b>領主騎士守衛</b>：每位領主兩側固定站著<b>兩名騎士</b>（攻 20／HP 40／堅甲受傷 −10），做基礎防禦。騎士<b>不能移動</b>、沒有專屬技能，但主人可在自己回合花攻擊紋章讓騎士攻擊相鄰敵人，也能用魔法紋章治癒／強化騎士；機器人也會用騎士反擊。想從側面打領主，必須先擊敗騎士；從正面道路進攻或用遠程怪獸則可繞過。騎士陣亡不會復活。</li>"
++"<li><b>領主騎士守衛</b>：每位領主兩側各站<b>一名騎士</b>（攻 20／HP 40／堅甲受傷 −10），做基礎防禦。騎士可在<b>領主周圍 2 格內移動</b>布防（曼哈頓距離 ≤2，不需道路，每格花 1 移動紋章，不能踏上領主格或已有單位的格），沒有專屬技能；主人可在自己回合花攻擊紋章讓騎士攻擊相鄰敵人，也能用魔法紋章治癒／強化騎士。機器人守衛會移動到敵人相鄰格攔截並反擊。想打領主得先過騎士這一關；騎士陣亡不會復活。</li>"
 +"<li><b>野怪</b>：地圖中場散布野怪（荒野野豬、岩石巨人、荊棘樹妖、骸骨戰馬，2 人 4 隻／4 人 8 隻，旋轉對稱）。野怪<b>不移動、不主動攻擊</b>，但佔據的格子<b>不能展開道路</b>。哪一方擊敗野怪，就獲得<b>隨機 1 枚紋章</b>（移動／攻擊／防禦／魔法，含用技能、爆裂波及、中毒擊殺）；點野怪可看 HP 與還需幾下。</li>"
 +"<li><b>野外寶箱</b>：中場另有寶箱（2 人 4 個／4 人 8 個），同樣擋住該格展開。怪獸走到寶箱<b>相鄰格</b>後，點寶箱（或下方「開啟野外寶箱」按鈕）開啟，不花紋章：<b>60% 開出紋章獎勵</b>（隨機 1 枚，偶爾 2 枚）；<b>40% 變成寶箱怪</b>（攻 30／HP 30／堅甲），立刻咬開箱怪獸一口（防禦紋章／聖盾照常生效），<b>只咬這一次、之後不能移動</b>。接著玩家要花攻擊紋章擊敗寶箱怪（得隨機 1 枚紋章）才能通過該格，或繞路展開。機器人走到寶箱旁也會開箱。</li>"
 +"</ul>"
@@ -4521,7 +4537,7 @@ return "<li><b>"+DIFF_INFO[d].name+"</b>："+DIFF_INFO[d].lines.join("；")+"。
 +"<li><b>召喚</b>：擲出 <b>2 枚同等級召喚紋章</b>，或 <b>3 枚任意召喚紋章</b>（召喚其中最高等級），即可選一隻該等級怪獸召喚。等級越高越強，但召喚紋章越少見。</li>"
 +"<li><b>展開六格</b>：召喚時骰子的六面全部展開，成為六格星脈之路（跟原漫畫一樣）。展開前可以<b>換形狀、旋轉、翻面</b>，怪獸站在金色 ★ 格。展開有四個條件，缺一不可：①六格都在棋盤內；②<b>不能與任何已有道路重疊</b>（自己的、對方的、領主格都不行）；③<b>不能壓到湖泊</b>（森林、沼澤可以）；④至少一格與自己的道路或領主上下左右相連。預覽是綠色代表可以展開、紅色代表不行，畫面會寫明卡在哪。</li>"
 +"<li><b>展開不了就無法召喚</b>：如果棋盤上找不到任何符合條件的位置（例如地城被對方的路或湖泊封死、或剩下的空位湊不出六格），就算召喚紋章齊了，這回合也召喚不了，骰子不會消耗。所以鋪路時要留空間，也可以用自己的路去封對方的展開位置。</li>"
-+"<li><b>行動</b>：點怪獸，點綠點移動（自己的路每格花 1 移動紋章，踏上敵方道路每格花 2 枚，進入森林／沼澤再 +1，飛行怪獸一律 1 枚且不需道路可飛越湖泊；綠點旁數字是總花費），點紅框目標攻擊（花 1 攻擊紋章，野怪／寶箱怪／敵方騎士也算目標）；走到寶箱相鄰格可點寶箱開啟。領主兩側有騎士守衛、周圍是敵方道路，近戰怪獸要先踏上去才能打領主！</li>"
++"<li><b>行動</b>：點怪獸，點綠點移動（自己的路每格花 1 移動紋章，踏上敵方道路每格花 2 枚，森林／沼澤不加價，飛行怪獸一律 1 枚且不需道路可飛越湖泊；騎士守衛可在領主周圍 2 格內移動、不需道路每格 1 枚；綠點旁數字是總花費），點紅框目標攻擊（花 1 攻擊紋章，野怪／寶箱怪／敵方騎士也算目標）；走到寶箱相鄰格可點寶箱開啟。領主兩側有騎士守衛、周圍是敵方道路，近戰怪獸要先踏上去才能打領主！</li>"
 +"<li><b>查看敵方資訊</b>：棋子上直接寫著攻擊與 HP 數字（例如「攻30 射／HP20/30」，右上角小徽章是聖盾／中毒／麻痺狀態）。<b>點任何敵方怪獸或領主</b>會顯示完整資訊卡：HP、攻擊、被動能力、專屬技能、目前狀態，以及用你目前選的怪獸打<b>還需要幾下</b>（已把聖盾、防禦紋章、堅甲、斬殺、破魔算進去；目標站在森林時會註明 25% 閃避，下數為需要命中的次數）。選自己的怪獸後，下方也會列出所有可攻擊目標與所需下數，點目標牌先看資訊、點棋盤紅框或資訊卡的攻擊按鈕才真的攻擊。</li>"
 +"</ul>"
 +"<h4>怪獸能力</h4><p>每隻怪獸都有一個被動能力與一招專屬魔法技能：</p><ul>"
