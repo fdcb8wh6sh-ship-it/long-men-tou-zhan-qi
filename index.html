@@ -448,6 +448,9 @@ font-size:13px;line-height:1.65;margin-top:9px}
 .togglerow{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;font-weight:700}
 .togglerow input{width:22px;height:22px;accent-color:var(--gold2)}
 .worldlore{font-size:14px;line-height:1.75;color:var(--ink)}
+.btn.ghost.toprules{width:100%;min-height:50px;margin:10px 0 6px;font-size:16px;
+border:1.5px solid var(--gold);color:var(--gold);background:rgba(232,182,76,.13)}
+@media (prefers-color-scheme: light){.btn.ghost.toprules{color:#8f6208;border-color:var(--gold2)}}
 </style>
 </head>
 <body>
@@ -549,6 +552,7 @@ font-size:13px;line-height:1.65;margin-top:9px}
 <div class="center" style="font-size:38px">🎲</div>
 <h1>龍門骰戰棋</h1>
 <p class="sub center">星骸界域・四族爭鋒</p>
+<button class="btn ghost toprules" id="btnRules2">先看完整規則</button>
 <p class="worldlore">遠古星辰碎裂後，碎片化作漂浮的「星骸大陸」，各族以星骸骰召喚怪獸、展開六格「星脈之路」爭奪大陸核心。日冕人族、森靈族、虛空魔族與星鑄機甲各自帶著不同的強化踏上戰場——鋪路、封路、攻陷所有對手的領主，成為星骸界域的霸主。大地圖上只有局部湖泊、森林與沼澤——繞湖鋪路、佔森林閃避、用飛行怪獸直接飛越湖面突襲，都是勝負關鍵。每位領主兩側有騎士守衛，中場還有野怪與寶箱——打野怪、開寶箱拿紋章，但小心寶箱怪咬人。</p>
 
 <div class="setuph">對戰模式</div>
@@ -577,7 +581,6 @@ font-size:13px;line-height:1.65;margin-top:9px}
 <div id="voiceSetup"></div>
 
 <button class="btn" id="btnStart" style="width:100%;font-size:19px;min-height:56px;margin-top:16px">開始對戰</button>
-<p class="sub center" style="margin-top:12px"><button class="btn ghost small" id="btnRules2">先看完整規則</button></p>
 </div>
 </div>
 
