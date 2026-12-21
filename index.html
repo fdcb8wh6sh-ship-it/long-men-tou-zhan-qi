@@ -1223,7 +1223,7 @@ var count=CONFIG.playerCount;
 W=boardSizeFor(count).w; H=boardSizeFor(count).h;
 var slots=CONFIG.slots.slice(0,count);
 S={
-seq:gameSeq, round:1, turn:0, phase:"roll", over:false,
+seq:gameSeq, v:0, round:1, turn:0, phase:"roll", over:false,
 path:new Array(W*H).fill(0), terrain:new Array(W*H).fill(0), lastFx:null,
 monsters:[], nextId:1,
 players:slots.map(function(slot,i){
@@ -3788,7 +3788,8 @@ tokenHitFx(fx.fx,fx.fy,impact+300);
    中繼（PeerJS TURN＋Metered Open Relay static-auth，80/443 UDP/TCP/TLS），
    直連不通時自動走中繼。語音連不上不影響棋盤對戰。 */
 var NET={on:false,host:false,peer:null,seat:0,code:"",
-filled:{},peerIds:{},myPeerId:null,started:false,applying:false,lastSent:"",syncTimer:null,status:"",
+filled:{},peerIds:{},myPeerId:null,started:false,applying:false,lastSent:"",lastSentState:null,
+actorLatch:false,handoffSent:false,syncTimer:null,status:"",
 roster:{},calls:{},callOut:{},voiceState:{},micStream:null,botRunning:false,botQueued:-1,joinTimer:null,
 clients:[],clientId:"",midSeq:0,seen:{},seenOrder:[],joinNonce:"",joinRetry:null,
 presenceTimer:null,stateTimer:null,grace:{},lastSeen:{},hostSeen:false,connecting:false,
@@ -4172,7 +4173,7 @@ return c;
 clearInterval(NET.presenceTimer);
 NET.presenceTimer=setInterval(function(){
 publishPresence();
-if(NET.on&&NET.started&&netActor()){NET.lastSent="";netMaybeSync()}
+if(NET.on&&NET.started&&(netActor()||NET.actorLatch))netMaybeSync(true);
 if(NET.host){
 Object.keys(NET.filled).forEach(function(seat){
 if(NET.lastSeen[seat]&&Date.now()-NET.lastSeen[seat]>90000)scheduleGuestGone(+seat);
@@ -4298,7 +4299,8 @@ Object.keys(NET.calls).forEach(function(pid){try{NET.calls[pid].close()}catch(e)
 NET.calls={};NET.callOut={};
 if(NET.peer){try{NET.peer.destroy()}catch(e){}}
 NET.peer=null;NET.myPeerId=null;NET.filled={};NET.peerIds={};NET.roster={};
-NET.voiceState={};NET.on=false;NET.started=false;NET.lastSent="";
+NET.voiceState={};NET.on=false;NET.started=false;NET.lastSent="";NET.lastSentState=null;
+NET.actorLatch=false;NET.handoffSent=false;
 NET.seen={};NET.seenOrder=[];NET.lastSeen={};NET.hostSeen=false;NET.connecting=false;
 NET.base="";NET.baseCode="";NET.cryptoKey=null;NET.cryptoCode="";
 voiceChat.connected=false;
@@ -4434,7 +4436,7 @@ race:x&&RACE_ORDER.indexOf(x.race)>=0?x.race:"solar"};
 })};
 while(CONFIG.slots.length<pc)CONFIG.slots.push({name:"機器人",type:"bot",race:"solar"});
 difficulty=DIFF_INFO[msg.difficulty]?msg.difficulty:difficulty;
-MY=NET.seat;NET.started=true;NET.lastSent="";
+MY=NET.seat;NET.started=true;NET.lastSent="";NET.lastSentState=null;NET.actorLatch=false;NET.handoffSent=false;
 $("ovStart").classList.remove("show");
 $("ovEnd").classList.remove("show");
 newGame();
@@ -4467,7 +4469,7 @@ CONFIG={playerCount:SETUP.playerCount,connection:"online",roomCode:NET.code,
 slots:SETUP.slots.slice(0,SETUP.playerCount).map(function(x){
 return {name:cleanPlayerName(x.name,"玩家"),type:x.type,race:x.race};
 })};
-MY=0;NET.started=true;NET.lastSent="";
+MY=0;NET.started=true;NET.lastSent="";NET.lastSentState=null;NET.actorLatch=false;NET.handoffSent=false;
 netSend({t:"start",config:CONFIG,difficulty:difficulty});
 $("ovStart").classList.remove("show");
 $("ovEnd").classList.remove("show");
@@ -4482,16 +4484,35 @@ if(S.turn===MY)return true;
 if(NET.host&&S.players[S.turn]&&S.players[S.turn].type==="bot")return true;
 return false;
 }
-function netMaybeSync(){
-if(!NET.on||!NET.started||NET.applying||!netActor())return;
+/* 同步權責：行動者（自己回合，或房主代跑的機器人回合）負責廣播狀態。
+   結束回合的瞬間 S.turn 已切到下一位、netActor() 變 false，若只認
+   netActor()，換手狀態永遠送不出去，對方就卡在「等待對手」。
+   所以行動期間先 latch 住權責，換手後由結束回合的一方把換手狀態
+   送出一次（handoffSent）；之後只允許 presence 計時器以 force 重送
+   同一份狀態（同版本號）補救遺失封包，不再廣播本地的舊快照。
+   每份新狀態帶遞增版本號 S.v，接收端丟棄舊版本，避免重送／轉發
+   的舊狀態把對方已推進的進度回滾。 */
+function netMaybeSync(force){
+if(!NET.on||!NET.started||NET.applying||!S)return;
+if(netActor()){NET.actorLatch=true;NET.handoffSent=false}
+else if(!NET.actorLatch||(NET.handoffSent&&!force))return;
 clearTimeout(NET.syncTimer);
 NET.syncTimer=setTimeout(function(){
-if(!NET.on||!NET.started||!netActor())return;
+if(!NET.on||!NET.started||!S)return;
+var actor=netActor();
+if(!actor&&(!NET.actorLatch||(NET.handoffSent&&!force)))return;
 var clone=JSON.parse(JSON.stringify(S));
 clone.inspectId=null;
-var str=JSON.stringify(clone);
-if(str===NET.lastSent)return;
-NET.lastSent=str;
+var norm=JSON.parse(JSON.stringify(clone));norm.v=0;
+var str=JSON.stringify(norm);
+if(str===NET.lastSent){
+if(!force||!NET.lastSentState)return;
+clone=NET.lastSentState; /* 重送同一份、同一版本號 */
+}else{
+S.v=(S.v||0)+1;clone.v=S.v;
+NET.lastSent=str;NET.lastSentState=clone;
+}
+if(!actor)NET.handoffSent=true;
 netSend({t:"state",state:clone});
 },50);
 }
@@ -4583,6 +4604,7 @@ if(!state.diceSel||typeof state.diceSel!=="object")state.diceSel={1:3,2:0,3:0,4:
 [1,2,3,4].forEach(function(lv){state.diceSel[lv]=Math.max(0,Math.min(3,num(state.diceSel[lv],0)))});
 state.nextId=Math.max(1,num(state.nextId,1));
 state.seq=num(state.seq,0);
+state.v=Math.max(0,num(state.v,0));
 state.actedThisTurn=!!state.actedThisTurn;
 state.magicTipShown=!!state.magicTipShown;
 if(state.preRoll&&typeof state.preRoll==="object"){
@@ -4596,10 +4618,16 @@ return state;
 function applyNetState(state){
 state=sanitizeState(state);
 if(!state)return;
+if(state.v>0&&S&&(S.v||0)>=state.v)return; /* 舊版本／重複狀態，不回滾進度 */
 var wasOver=!!(S&&S.over);
 var insp=S?S.inspectId:null;
 NET.applying=true;
 S=state;
+/* 換手權責跟著狀態走：輪到我（或房主代跑機器人）就 latch 住，
+   結束回合時由我送出換手狀態；輪到別人代表我的換手已被接手，解除 latch */
+if(S.turn===MY||(NET.host&&S.players[S.turn]&&S.players[S.turn].type==="bot")){
+NET.actorLatch=true;NET.handoffSent=false;
+}else{NET.actorLatch=false;NET.handoffSent=false}
 W=boardSizeFor(CONFIG.playerCount).w;H=boardSizeFor(CONFIG.playerCount).h;
 if(S.turn!==MY&&insp!=null)S.inspectId=insp;
 if(S.turn===MY&&S.phase==="wait"&&!S.over){
