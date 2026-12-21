@@ -562,7 +562,7 @@ border-radius:13px;border:1.5px solid rgba(255,233,168,.65);box-shadow:0 5px 12p
 <button class="viewbtn" id="btnZoomIn" aria-label="放大地圖">＋ 放大</button>
 <button class="viewbtn" id="btnFitMap">▦ 全圖</button>
 <button class="viewbtn" id="btnLocate">◎ 定位領主</button>
-<span class="viewhint">拖曳移動地圖・雙指縮放・點小地圖跳轉</span>
+<span class="viewhint">點格子行動・拖曳移動地圖・滾輪／雙指縮放・點小地圖跳轉</span>
 </div>
 <div class="terrainlegend" aria-label="天然地形說明">
 <span><b class="tchip lake">湖</b>湖泊不可展開・飛行免鋪路可飛越</span>
@@ -572,7 +572,7 @@ border-radius:13px;border:1.5px solid rgba(255,233,168,.65);box-shadow:0 5px 12p
 <span><b class="tchip wild">野</b>野怪不移動・擊敗得隨機紋章</span>
 <span><b class="tchip chest">箱</b>寶箱：相鄰點開・得紋章或變寶箱怪</span>
 </div>
-<div class="boardwrap"><div class="boardviewport" id="boardViewport" aria-label="2D 戰棋地圖，可拖曳移動、雙指縮放"><div class="boardscaler" id="boardScaler"><div class="board" id="board"></div><div class="fxlayer" id="fxLayer"></div></div><canvas class="minimap" id="minimap" width="132" height="204" aria-label="小地圖，點我跳轉視角"></canvas></div></div>
+<div class="boardwrap"><div class="boardviewport" id="boardViewport" aria-label="2D 戰棋地圖，可點格子行動、拖曳移動、滾輪或雙指縮放"><div class="boardscaler" id="boardScaler"><div class="board" id="board"></div><div class="fxlayer" id="fxLayer"></div></div><canvas class="minimap" id="minimap" width="132" height="204" aria-label="小地圖，點我跳轉視角"></canvas></div></div>
 
 <!-- player HUD -->
 <div class="hud player" style="width:min(96vw,560px)">
@@ -888,9 +888,22 @@ lore:"艾爾蘭大陸與龍門骰的創造者本人，坐在龍門之後的王�
 ult:{name:"龍門重寫",pro:"全隊怪獸本回合攻擊 +20、回復 20 HP 並獲得聖盾，四種紋章各 +1",con:"改寫命運的代價：創造者領主損失 1 顆心"}}
 };
 var RACE_ORDER=["solar","verdant","voidborn","forge"];
-/* 彩蛋：不存在的房間。在「各自手機連線」的加入房間欄輸入這個特定房間號碼，
-   不會連上中繼，而是進入獨立挑戰房間，對戰遊戲創造者本人（困難 AI）。 */
-var BOSS_ROOM_CODE="JK9257";
+/* 彩蛋：不存在的房間。在「各自手機連線」的加入房間欄輸入特定房間號碼，
+   不會連上中繼，而是進入獨立挑戰房間，對戰遊戲創造者本人（困難 AI）。
+   號碼本身不寫進原始碼：只存 PBKDF2 衍生雜湊，輸入時同法衍生後比對，
+   檢視原始碼也看不到號碼（大小寫皆可）。 */
+var BOSS_ROOM_HASH="d11fa6b2c4beddfbd1b6e6d3cd497be392f8f759eab03598ccf35c22dcf48ef2";
+async function isBossRoomCode(code){
+if(!code||code.length!==6||!window.crypto||!crypto.subtle)return false;
+try{
+var enc=new TextEncoder();
+var key=await crypto.subtle.importKey("raw",enc.encode(code.toUpperCase()),"PBKDF2",false,["deriveBits"]);
+var bits=await crypto.subtle.deriveBits(
+{name:"PBKDF2",salt:enc.encode("long-men-boss-room-v1"),iterations:60000,hash:"SHA-256"},key,256);
+var hex="";new Uint8Array(bits).forEach(function(b){hex+=("0"+b.toString(16)).slice(-2)});
+return hex===BOSS_ROOM_HASH;
+}catch(e){return false}
+}
 var PLAYER_COLORS=[
 {css:"#2fb7a5",dark:"#0e5f56",hex:0x2fb7a5,name:"青"},
 {css:"#e0556b",dark:"#7c2236",hex:0xe0556b,name:"緋"},
@@ -913,10 +926,20 @@ slots:[
 };
 var CONFIG={playerCount:2,connection:"local",roomCode:"",slots:SETUP.slots};
 var voiceChat={micOn:false,muted:false,connected:false};
+/* 房間碼 10 碼（31 字元集、加密隨機產生）：公開網址下也難以猜中亂入；
+   顯示時分組為 XXXXX-XXXXX 好唸好打，輸入時連字號可有可無（比對／衍生金鑰用去連字號的原碼）。 */
+var ROOM_CODE_LEN=10;
 function makeRoomCode(){
 var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",out="";
-for(var i=0;i<6;i++)out+=chars[Math.floor(Math.random()*chars.length)];
+var buf=new Uint32Array(ROOM_CODE_LEN);
+if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(buf);
+else for(var j=0;j<ROOM_CODE_LEN;j++)buf[j]=Math.floor(Math.random()*4294967296);
+for(var i=0;i<ROOM_CODE_LEN;i++)out+=chars[buf[i]%chars.length];
 return out;
+}
+function formatRoomCode(code){
+code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+return code.length>5?code.slice(0,5)+"-"+code.slice(5):code;
 }
 SETUP.roomCode=makeRoomCode();
 
@@ -2801,7 +2824,7 @@ var myFaceEl=$("myFace");
 if(myFaceEl.dataset.art!==raceOf(MY).art){myFaceEl.dataset.art=raceOf(MY).art;myFaceEl.innerHTML='<img src="'+raceOf(MY).art+'" alt="你的領主：'+raceOf(MY).name+'">'}
 myFaceEl.style.background=raceOf(MY).color;
 $("modeBadge").textContent=CONFIG.playerCount+" 人"+(CONFIG.playerCount===4?"混戰":"對戰")
-+(CONFIG.boss?"・不存在的房間":CONFIG.connection==="online"?"・房間 "+CONFIG.roomCode:"・本機＋機器人");
++(CONFIG.boss?"・不存在的房間":CONFIG.connection==="online"?"・房間 "+formatRoomCode(CONFIG.roomCode):"・本機＋機器人");
 $("diffBadge").textContent="機器人難度："+DIFF_INFO[difficulty].name;
 var magicBtn=document.querySelector("#crestsMe .magicbtn");
 if(magicBtn)magicBtn.onclick=onMagicCrestTap;
@@ -3095,7 +3118,7 @@ return '<div class="pcard'+(S.turn===i&&!S.over?" turn":"")+(!p.alive?" dead":""
 
 /* ================= 2D 大地圖視角（拖曳／縮放／小地圖） ================= */
 var CELL_PX=42,GAP_PX=3;
-var VP={tx:0,ty:0,s:1,pointers:{},pinchDist:0,pinchMid:null,lastX:0,lastY:0,moved:0,suppressClick:false};
+var VP={tx:0,ty:0,s:1,pointers:{},pinchDist:0,pinchMid:null,lastX:0,lastY:0,moved:0,suppressClick:false,downX:0,downY:0,dragging:false};
 var lastSeenFxId="",fxSeq=0;
 function boardPxW(){return W*CELL_PX+(W-1)*GAP_PX}
 function boardPxH(){return H*CELL_PX+(H-1)*GAP_PX}
@@ -3229,15 +3252,16 @@ vp.addEventListener("click",function(e){
 if(VP.suppressClick){e.preventDefault();e.stopPropagation();VP.suppressClick=false}
 },true);
 vp.addEventListener("pointerdown",function(e){
-if(e.target===mm)return;
+if(e.target===mm||e.button>0)return;
 try{vp.setPointerCapture(e.pointerId)}catch(err){}
 VP.pointers[e.pointerId]={x:e.clientX,y:e.clientY};
 var pts=Object.values(VP.pointers);
-if(pts.length===1){VP.lastX=e.clientX;VP.lastY=e.clientY;VP.moved=0}
+if(pts.length===1){VP.lastX=e.clientX;VP.lastY=e.clientY;VP.moved=0;
+VP.downX=e.clientX;VP.downY=e.clientY;VP.dragging=false}
 else if(pts.length===2){
 VP.pinchDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
 VP.pinchMid={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2};
-VP.moved=99;VP.suppressClick=true;
+VP.moved=99;VP.suppressClick=true;VP.dragging=true;
 }
 });
 vp.addEventListener("pointermove",function(e){
@@ -3257,8 +3281,15 @@ return;
 if(pts.length===1){
 var dx=e.clientX-VP.lastX,dy=e.clientY-VP.lastY;
 VP.lastX=e.clientX;VP.lastY=e.clientY;
-VP.moved+=Math.abs(dx)+Math.abs(dy);
-if(VP.moved>7){
+/* 以「離按下點的直線距離」判定點擊／拖曳：位移 8px 內算點擊（滑鼠微抖不誤判），
+   超過才開始平移；跨過門檻時把按下以來的位移一次補上，拖曳不跳格也不落後。 */
+var dist=Math.hypot(e.clientX-VP.downX,e.clientY-VP.downY);
+VP.moved=Math.max(VP.moved,dist);
+if(!VP.dragging&&dist>8){
+VP.dragging=true;VP.suppressClick=true;vp.classList.add("dragging");
+VP.tx+=e.clientX-VP.downX;VP.ty+=e.clientY-VP.downY;
+clampVP();applyVP(false);
+}else if(VP.dragging){
 VP.tx+=dx;VP.ty+=dy;VP.suppressClick=true;
 vp.classList.add("dragging");
 clampVP();applyVP(false);
@@ -3266,20 +3297,39 @@ clampVP();applyVP(false);
 }
 });
 function endPointer(e){
+var wasSingle=Object.keys(VP.pointers).length===1&&!!VP.pointers[e.pointerId];
+var isTap=wasSingle&&!VP.dragging&&VP.moved<=8&&e.type==="pointerup"&&e.target!==mm;
 delete VP.pointers[e.pointerId];
-if(Object.keys(VP.pointers).length===0){
+var rest=Object.values(VP.pointers);
+if(rest.length===1){ /* 雙指放開一指：剩下一指接續拖曳，不跳格、也不誤判點擊 */
+VP.lastX=rest[0].x;VP.lastY=rest[0].y;VP.moved=99;VP.dragging=true;VP.suppressClick=true;
+}
+if(rest.length===0){
 vp.classList.remove("dragging");
-VP.pinchDist=0;VP.pinchMid=null;
+VP.pinchDist=0;VP.pinchMid=null;VP.dragging=false;
+if(isTap){
+/* 點擊在 pointerup 直接判定並換算格子，不靠格子的 click 事件：
+   pointerdown 時對容器 setPointerCapture 後，桌面 Chrome 會把後續 click
+   改派給容器、格子收不到（點綠點怪獸不移動的成因）；觸控同路徑一併處理。
+   之後若仍有 click 冒出，suppressClick 會在捕獲階段吞掉，避免重複觸發。 */
+VP.suppressClick=true;
+var rect=vp.getBoundingClientRect();
+var bx=(e.clientX-rect.left-VP.tx)/VP.s,by=(e.clientY-rect.top-VP.ty)/VP.s;
+var cx=Math.floor(bx/(CELL_PX+GAP_PX)),cy=Math.floor(by/(CELL_PX+GAP_PX));
+if(S&&cx>=0&&cx<W&&cy>=0&&cy<H)onCellTap(cx,cy);
+}
 if(VP.suppressClick)setTimeout(function(){VP.suppressClick=false},400);
 }
 }
 vp.addEventListener("pointerup",endPointer);
 vp.addEventListener("pointercancel",endPointer);
 vp.addEventListener("wheel",function(e){
-if(!e.ctrlKey)return;
+/* 桌面滾輪直接縮放（觸控板雙指捏合送出的 ctrl+wheel 同樣適用） */
 e.preventDefault();
 var rect=vp.getBoundingClientRect();
-zoomBy(e.deltaY<0?1.13:0.88,e.clientX-rect.left,e.clientY-rect.top,false);
+var step=e.deltaMode===1?33:e.deltaMode===2?400:1;
+var factor=Math.max(0.8,Math.min(1.25,Math.exp(-e.deltaY*step*0.0016)));
+zoomBy(factor,e.clientX-rect.left,e.clientY-rect.top,false);
 },{passive:false});
 vp.addEventListener("dblclick",function(e){
 e.preventDefault();
@@ -4085,7 +4135,7 @@ updateRelayLines();
 if(NET.host){
 if(!NET.on){
 NET.on=true;NET.connecting=false;clearTimeout(NET.joinTimer);
-netStatus("房間已建立並連上中繼（"+linesUpCount()+"/"+NET.clients.length+" 線）！把房間碼 "+NET.code+" 給朋友，他們在自己手機選「各自手機連線」、輸入房間碼加入。等待玩家加入…");
+netStatus("房間已建立並連上中繼（"+linesUpCount()+"/"+NET.clients.length+" 線）！把房間碼 "+formatRoomCode(NET.code)+" 給朋友，他們在自己手機選「各自手機連線」、輸入房間碼加入。等待玩家加入…");
 renderSetup();
 }else{
 broadcastLobby();
@@ -4184,7 +4234,7 @@ function netCreateRoom(){
 netLeave(true);
 NET.host=true;NET.seat=0;MY=0;NET.code=SETUP.roomCode;NET.started=false;
 NET.clientId="ddm-"+randId(12);NET.connecting=true;NET.hostSeen=false;
-netStatus("正在建立房間 "+NET.code+"（連接中繼服務，尚未連上前房間碼還不能給朋友）…");
+netStatus("正在建立房間 "+formatRoomCode(NET.code)+"（連接中繼服務，尚未連上前房間碼還不能給朋友）…");
 ensureVoicePeer();
 netConnectBrokers();
 clearTimeout(NET.joinTimer);
@@ -4198,11 +4248,11 @@ race:SETUP.slots[0].race,peerId:NET.myPeerId,nonce:NET.joinNonce});
 }
 function netJoinRoom(code){
 netLeave(true);
-code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+code=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,ROOM_CODE_LEN);
 NET.host=false;NET.code=code;NET.started=false;
 NET.clientId="ddm-"+randId(12);NET.joinNonce=randId(8);
 NET.connecting=true;NET.hostSeen=false;
-netStatus("正在連線到房間 "+code+" …");
+netStatus("正在連線到房間 "+formatRoomCode(code)+" …");
 ensureVoicePeer();
 netConnectBrokers();
 clearInterval(NET.joinRetry);
@@ -4215,7 +4265,7 @@ if(NET.on)return;
 var anyUp=NET.clients.some(function(c){return c.connected});
 if(!anyUp)netStatus("連不上中繼服務（"+NET.clients.length+" 條線都未通，系統仍在自動重試，連上會自動加入）。請確認：①不要用 LINE／FB 內建瀏覽器開連結，改用 Safari／Chrome 開；②關閉 VPN；③換個網路（Wi-Fi／行動網路互換）再試。");
 else if(NET.hostSeen)netStatus("已連上中繼、房主在線上，但還沒回應加入（系統仍在自動重試）：請房主確認遊戲畫面保持開啟、且有位置設為「等待連線玩家」。");
-else netStatus("已連上中繼，但找不到房間 "+code+"（系統仍在自動重試）：請確認房間碼正確，且房主已按「建立房間」、畫面顯示已連上中繼並保持開啟（切到背景太久房間會消失）。");
+else netStatus("已連上中繼，但找不到房間 "+formatRoomCode(code)+"（系統仍在自動重試）：請確認房間碼正確，且房主已按「建立房間」、畫面顯示已連上中繼並保持開啟（切到背景太久房間會消失）。");
 renderSetup();
 },30000);
 }
@@ -4345,9 +4395,9 @@ case "welcome":
 if(NET.host||(msg.nonce&&NET.joinNonce&&msg.nonce!==NET.joinNonce))break;
 clearTimeout(NET.joinTimer);clearInterval(NET.joinRetry);
 NET.on=true;NET.connecting=false;NET.hostSeen=true;
-NET.seat=Math.max(0,Math.min(3,+msg.seat||0));MY=NET.seat;NET.code=String(msg.code||"").replace(/[^A-Za-z0-9]/g,"").slice(0,6);
+NET.seat=Math.max(0,Math.min(3,+msg.seat||0));MY=NET.seat;NET.code=String(msg.code||"").replace(/[^A-Za-z0-9]/g,"").slice(0,ROOM_CODE_LEN);
 applyLobby(msg.lobby);
-netStatus("已加入房間 "+NET.code+"，你是位置 "+(NET.seat+1)+"。等房主開始對戰（可先改自己的名稱與領主）。");
+netStatus("已加入房間 "+formatRoomCode(NET.code)+"，你是位置 "+(NET.seat+1)+"。等房主開始對戰（可先改自己的名稱與領主）。");
 sendVoiceState();
 if(NET.myPeerId)netSend({t:"peerId",peerId:NET.myPeerId});
 break;
@@ -4376,7 +4426,7 @@ case "start":
 if(!NET.host&&msg.config&&Array.isArray(msg.config.slots)){
 var pc=msg.config.playerCount===4?4:2;
 CONFIG={playerCount:pc,connection:"online",
-roomCode:String(msg.config.roomCode||NET.code).replace(/[^A-Za-z0-9]/g,"").slice(0,6),
+roomCode:String(msg.config.roomCode||NET.code).replace(/[^A-Za-z0-9]/g,"").slice(0,ROOM_CODE_LEN),
 slots:msg.config.slots.slice(0,pc).map(function(x){
 return {name:cleanPlayerName(x&&x.name,"玩家"),
 type:x&&x.type==="bot"?"bot":x&&x.type==="online"?"online":"human",
@@ -4694,27 +4744,27 @@ b.classList.toggle("sel",b.dataset.conn===SETUP.connection);
 var op=$("onlinePanel");
 if(SETUP.connection==="online"){
 var joinedCount=Object.keys(NET.filled).length;
-var panelHtml='<div class="notice"><b>各自手機連線房間</b>：房主建立房間、把 6 碼房間碼給朋友；朋友在自己手機選「各自手機連線」、填好下方自己的名稱與領主後輸入房間碼加入。棋盤同步走加密中繼（多線備援含 443 埠，訊息以房間碼衍生金鑰端對端加密，中繼上只有密文），各自用 4G/5G 也能連，不需同一 Wi-Fi；朋友請用 Safari／Chrome 開連結，不要用 LINE／FB 內建瀏覽器。玩家語音走 WebRTC，直連不通時自動中繼。房主手機要保持遊戲畫面開啟，不要切到背景太久。';
+var panelHtml='<div class="notice"><b>各自手機連線房間</b>：房主建立房間、把 10 碼房間碼（XXXXX-XXXXX）給朋友；朋友在自己手機選「各自手機連線」、填好下方自己的名稱與領主後輸入房間碼加入。棋盤同步走加密中繼（多線備援含 443 埠，訊息以房間碼衍生金鑰端對端加密，中繼上只有密文），各自用 4G/5G 也能連，不需同一 Wi-Fi；朋友請用 Safari／Chrome 開連結，不要用 LINE／FB 內建瀏覽器。玩家語音走 WebRTC，直連不通時自動中繼。房主手機要保持遊戲畫面開啟，不要切到背景太久。';
 if(NET.on&&NET.host){
-panelHtml+='<div class="roomrow"><span>我的房間碼（已連上中繼，可給朋友）</span><span class="roomcode">'+escapeHtml(NET.code)+'</span>'
+panelHtml+='<div class="roomrow"><span>我的房間碼（已連上中繼，可給朋友）</span><span class="roomcode">'+escapeHtml(formatRoomCode(NET.code))+'</span>'
 +'<button class="btn ghost small" id="btnCopyCode">複製房間碼</button>'
 +'<button class="btn ghost small" id="btnLeaveRoom">關閉房間</button></div>'
 +'<div>已加入玩家：'+joinedCount+' 人。所有「等待連線玩家」位置都有人加入後，按下方開始；想少等一個人，把該位置改成機器人即可。</div>';
 }else if(NET.on&&!NET.host){
-panelHtml+='<div class="roomrow"><span>已加入房間</span><span class="roomcode">'+escapeHtml(NET.code)+'</span>'
+panelHtml+='<div class="roomrow"><span>已加入房間</span><span class="roomcode">'+escapeHtml(formatRoomCode(NET.code))+'</span>'
 +'<span>你是位置 '+(NET.seat+1)+'</span>'
 +'<button class="btn ghost small" id="btnLeaveRoom">離開房間</button></div>'
 +'<div>等房主開始對戰；開始前可改下方自己的名稱與領主，會即時同步給房主。</div>';
 }else if(NET.connecting){
-panelHtml+='<div class="roomrow"><span>'+(NET.host?"建立房間中（尚未連上中繼，房間碼還不能用）":"加入房間中")+'</span><span class="roomcode">'+escapeHtml(NET.code)+'</span>'
+panelHtml+='<div class="roomrow"><span>'+(NET.host?"建立房間中（尚未連上中繼，房間碼還不能用）":"加入房間中")+'</span><span class="roomcode">'+escapeHtml(formatRoomCode(NET.code))+'</span>'
 +'<button class="btn ghost small" id="btnLeaveRoom">取消</button></div>'
 +'<div>正在連接中繼服務（'+MQTT_BROKERS.length+' 條線同時嘗試，含 443 埠），通常幾秒內完成；連不上會自動重試，請保持畫面開啟。</div>';
 }else{
-panelHtml+='<div class="roomrow"><span>預定房間碼（建立並連上中繼後才有效）</span><span class="roomcode">'+escapeHtml(SETUP.roomCode)+'</span>'
+panelHtml+='<div class="roomrow"><span>預定房間碼（建立並連上中繼後才有效）</span><span class="roomcode">'+escapeHtml(formatRoomCode(SETUP.roomCode))+'</span>'
 +'<button class="btn ghost small" id="btnCopyCode">複製房間碼</button>'
 +'<button class="btn ghost small" id="btnNewCode">換一組</button>'
 +'<button class="btn small" id="btnCreateRoom">建立房間（我是房主）</button></div>'
-+'<div class="roomrow"><input id="joinCodeInput" maxlength="6" placeholder="輸入朋友的房間碼加入" value="'+escapeHtml(SETUP.joinCode)+'">'
++'<div class="roomrow"><input id="joinCodeInput" maxlength="11" placeholder="輸入朋友的房間碼加入（XXXXX-XXXXX）" value="'+escapeHtml(SETUP.joinCode)+'">'
 +'<button class="btn small" id="btnJoinCode">加入房間</button></div>';
 }
 panelHtml+='<div id="relayLines" style="margin-top:6px;font-size:12.5px">'+relayLinesHtml()+'</div>'
@@ -4722,7 +4772,7 @@ panelHtml+='<div id="relayLines" style="margin-top:6px;font-size:12.5px">'+relay
 op.innerHTML=panelHtml;
 var copyBtn=$("btnCopyCode");
 if(copyBtn)copyBtn.onclick=function(){
-var code=NET.on&&NET.host?NET.code:SETUP.roomCode;
+var code=formatRoomCode(NET.on&&NET.host?NET.code:SETUP.roomCode);
 var done=function(){netStatus("房間碼已複製："+code)};
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(done,done);
 else done();
@@ -4732,11 +4782,11 @@ if(newBtn)newBtn.onclick=function(){SETUP.roomCode=makeRoomCode();NET.status="";
 var createBtn=$("btnCreateRoom");
 if(createBtn)createBtn.onclick=function(){netCreateRoom();renderSetup()};
 var joinBtn=$("btnJoinCode");
-if(joinBtn)joinBtn.onclick=function(){
+if(joinBtn)joinBtn.onclick=async function(){
 var code=$("joinCodeInput").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
 SETUP.joinCode=code;
-if(code===BOSS_ROOM_CODE){openBossSheet();return} /* 彩蛋：不存在的房間 */
-if(code.length!==6){netStatus("房間碼是 6 碼，請確認後再加入。");return}
+if(await isBossRoomCode(code)){openBossSheet();return} /* 彩蛋：不存在的房間 */
+if(code.length!==ROOM_CODE_LEN){netStatus("房間碼是 10 碼（格式 XXXXX-XXXXX，可省略連字號），請確認後再加入。");return}
 netJoinRoom(code);renderSetup();
 };
 var joinInput=$("joinCodeInput");
@@ -4886,7 +4936,7 @@ function startBossChallenge(){
 if(NET.on){netLeave()}
 if(!CONFIG.boss)preBossDifficulty=difficulty;
 MY=0;difficulty="hard";
-CONFIG={playerCount:2,connection:"boss",boss:true,roomCode:BOSS_ROOM_CODE,
+CONFIG={playerCount:2,connection:"boss",boss:true,roomCode:"",
 slots:[{name:cleanPlayerName(SETUP.slots[0].name,"挑戰者"),type:"human",
 race:RACE_ORDER.indexOf(SETUP.slots[0].race)>=0?SETUP.slots[0].race:"solar"},
 {name:"Jacky",type:"bot",race:"creator"}]};
